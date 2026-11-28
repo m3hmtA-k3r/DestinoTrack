@@ -7,7 +7,6 @@ using DestinoTrack.DataAccess.Repositories.Cargos;
 using DestinoTrack.DataAccess.Repositories.Customers;
 using DestinoTrack.DataAccess.Repositories.Deliveries;
 using DestinoTrack.DataAccess.Repositories.DeliveryExceptions;
-using DestinoTrack.DataAccess.Repositories.DeliveryExceptions;
 using DestinoTrack.DataAccess.Repositories.Employees;
 using DestinoTrack.DTO.DTOs.CargoDtos;
 using DestinoTrack.DTO.DTOs.Common;
@@ -74,6 +73,14 @@ namespace DestinoTrack.Business.Services.Cargos
                 if (customer.Status != AccountStatus.Active)
                 {
                     throw new ValidationException(_localizer["CustomerNotActive"].Value);
+                }
+
+                // D110 · müşteri, paketin teslim alındığı şubenin ÜLKESİNDE kayıtlı olmalı.
+                // Gişedeki açılır liste bunu zaten süzüyor ama süzgeç yalnız GİZLER:
+                // elle hazırlanmış istek yabancı ülkenin müşterisini bağlayabilirdi
+                if (!await _customerRepository.BelongsToBranchCountryAsync(customer.Id, createCargoDto.OriginBranchId))
+                {
+                    throw new ValidationException(_localizer["CustomerBranchCountryMismatch"].Value);
                 }
             }
 

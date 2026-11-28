@@ -1,0 +1,209 @@
+@model SettingsIndexViewModel
+@{
+    ViewData["Title"] = L["Menu_SystemSettings"].Value;
+
+    @* Ekrandaki her satır aynı kalıpta: etiket solda, değer sağda, varsa ipucu altında *@
+    var kargo = new (string Etiket, string Deger, string? Ipucu)[]
+    {
+        (L["Settings_TrackCodePrefix"].Value, Model.Cargo.TrackCodePrefix, null),
+        (L["Settings_MaxDeliveryAttempts"].Value, Model.Cargo.MaxDeliveryAttempts.ToString(), L["Settings_MaxDeliveryAttemptsHint"].Value),
+        (L["Settings_PageSize"].Value, Model.PageSize.ToString(), null)
+    };
+
+    var etiket = new (string Etiket, string Deger, string? Ipucu)[]
+    {
+        (L["Settings_BarcodeHeight"].Value, $"{Model.Cargo.BarcodeHeight} px", null),
+        (L["Settings_BarcodeMargin"].Value, $"{Model.Cargo.BarcodeMargin} px", null),
+        (L["Settings_QrSize"].Value, $"{Model.Cargo.QrSize} px", null),
+        (L["Settings_QrMargin"].Value, $"{Model.Cargo.QrMargin} px", null),
+
+        @* Boş bırakılabilir bir ayar: boşsa "—" yerine neden boş olduğunu söyleyen metin *@
+        (L["Settings_PublicTrackingUrl"].Value,
+         string.IsNullOrWhiteSpace(Model.Cargo.PublicTrackingUrlFormat)
+             ? L["Settings_NotConfigured"].Value
+             : Model.Cargo.PublicTrackingUrlFormat, null)
+    };
+
+    @* Şifre kuralı METİNDEN değil yapılandırmadan çiziliyor: kural değişirse ekran da değişir *@
+    var sifreKurallari = new (string Etiket, bool Zorunlu)[]
+    {
+        (L["Settings_RequireUppercase"].Value, Model.Password.RequireUppercase),
+        (L["Settings_RequireLowercase"].Value, Model.Password.RequireLowercase),
+        (L["Settings_RequireDigit"].Value, Model.Password.RequireDigit),
+        (L["Settings_RequireSymbol"].Value, Model.Password.RequireNonAlphanumeric)
+    };
+
+    var yonetimEkranlari = new (string Baslik, string Controller, string Ikon)[]
+    {
+        (L["PriceRules"].Value, "PricingRule", "payments"),
+        (L["AuditLog"].Value, "Audit", "history"),
+        (L["Users"].Value, "User", "manage_accounts"),
+        (L["Countries"].Value, "Country", "public"),
+        (L["Cities"].Value, "City", "location_city")
+    };
+
+    var henuzYok = new (string Baslik, string Ikon)[]
+    {
+        (L["Settings_NotificationTemplates"].Value, "sms"),
+        (L["Settings_ApiIntegrations"].Value, "api")
+    };
+
+    var kartBasligi = "font-headline-sm text-headline-sm text-on-surface mb-4";
+    var satirEtiketi = "font-body-sm text-body-sm text-on-surface-variant";
+    var satirDegeri = "font-body-md text-body-md text-on-surface";
+}
+
+<!-- Sayfa başlığı -->
+<div class="flex items-center gap-4 p-6 mt-4 mb-8 rounded-xl bg-surface-container shadow-sm">
+    <div class="w-12 h-12 rounded-xl bg-primary flex items-center justify-center text-on-primary shrink-0 shadow-sm">
+        <span class="material-symbols-outlined text-[28px]">settings</span>
+    </div>
+    <div class="flex flex-col">
+        <span class="font-label-md text-label-md text-primary uppercase">@L["AdminPanel"]</span>
+        <h1 class="font-headline-md text-headline-md lg:font-headline-lg lg:text-headline-lg text-on-surface tracking-tight">@L["Menu_SystemSettings"]</h1>
+    </div>
+</div>
+
+<!-- Salt okunur bandı: ekranda kaydet düğmesi olmamasının sebebi -->
+<div class="flex items-start gap-3 p-4 mb-8 rounded-xl bg-secondary-container text-on-secondary-fixed">
+    <span class="material-symbols-outlined text-[22px] shrink-0">lock</span>
+    <span class="font-body-sm text-body-sm">@L["Settings_ReadOnlyNote"]</span>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+
+    <!-- Kargo ve teslimat -->
+    <div class="m3-card p-6">
+        <h2 class="@kartBasligi">@L["Settings_CargoSection"]</h2>
+        <div class="flex flex-col divide-y divide-outline-variant">
+            @foreach (var satir in kargo)
+            {
+                <div class="py-3 first:pt-0 last:pb-0">
+                    <div class="flex items-baseline justify-between gap-4">
+                        <span class="@satirEtiketi">@satir.Etiket</span>
+                        <span class="@satirDegeri font-bold">@satir.Deger</span>
+                    </div>
+                    @if (satir.Ipucu is not null)
+                    {
+                        <p class="field-hint">@satir.Ipucu</p>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Güvenlik -->
+    <div class="m3-card p-6">
+        <h2 class="@kartBasligi">@L["Settings_SecuritySection"]</h2>
+        <div class="flex flex-col divide-y divide-outline-variant">
+            <div class="py-3 first:pt-0">
+                <div class="flex items-baseline justify-between gap-4 mb-3">
+                    <span class="@satirEtiketi">@L["Settings_PasswordLength", Model.Password.RequiredLength]</span>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    @foreach (var kural in sifreKurallari)
+                    {
+                        @* Zorunlu olmayan kural da gösteriliyor: "sembol gerekmiyor" da bir bilgidir *@
+                        <span class="@(kural.Zorunlu ? "chip-active" : "chip-neutral")">
+                            <span class="material-symbols-outlined text-[16px]">@(kural.Zorunlu ? "check" : "remove")</span>
+                            <span>@kural.Etiket</span>
+                        </span>
+                    }
+                </div>
+            </div>
+            <div class="py-3 last:pb-0">
+                <div class="flex items-baseline justify-between gap-4">
+                    <span class="@satirEtiketi">@L["Settings_LockoutPolicy"]</span>
+                    <span class="@satirDegeri font-bold text-right">
+                        @L["Settings_LockoutValue", Model.Lockout.MaxFailedAccessAttempts, (int)Model.Lockout.DefaultLockoutTimeSpan.TotalMinutes]
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Etiket ve barkod -->
+    <div class="m3-card p-6">
+        <h2 class="@kartBasligi">@L["Settings_LabelSection"]</h2>
+        <div class="flex flex-col divide-y divide-outline-variant">
+            @foreach (var satir in etiket)
+            {
+                <div class="py-3 first:pt-0 last:pb-0 flex items-baseline justify-between gap-4">
+                    <span class="@satirEtiketi shrink-0">@satir.Etiket</span>
+                    <span class="@satirDegeri font-bold text-right break-all">@satir.Deger</span>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Diller -->
+    <div class="m3-card p-6">
+        <h2 class="@kartBasligi">@L["Settings_LanguagesSection"]</h2>
+        <div class="flex flex-wrap gap-2">
+            @foreach (var dil in Model.Languages)
+            {
+                <span class="chip-info uppercase">@dil</span>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- Rol ve yetki -->
+<div class="m3-card overflow-hidden mb-6">
+    <div class="p-6 pb-0">
+        <h2 class="@kartBasligi">@L["Settings_RolesSection"]</h2>
+    </div>
+    <div class="overflow-x-auto">
+        <table class="m3-table font-body-sm text-body-sm">
+            <thead>
+                <tr>
+                    <th class="py-3.5 px-6">@L["Role"]</th>
+                    <th class="py-3.5 px-6">@L["Settings_RolePanelColumn"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var satir in Model.RolePanels)
+                {
+                    <tr>
+                        <td class="py-4 px-6">
+                            <span class="chip-neutral">@L["Role_" + satir.Role]</span>
+                        </td>
+                        <td class="py-4 px-6 text-on-surface">@L[satir.PanelKey]</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Yönetim ekranları -->
+<div class="m3-card p-6 mb-6">
+    <h2 class="@kartBasligi">@L["Settings_ManagementSection"]</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        @foreach (var ekran in yonetimEkranlari)
+        {
+            <a asp-area="Admin" asp-controller="@ekran.Controller" asp-action="Index"
+               class="flex items-center gap-3 p-4 rounded-xl bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] hover:bg-surface-container-high transition-colors">
+                <span class="material-symbols-outlined text-[20px] text-primary">@ekran.Ikon</span>
+                <span class="font-body-sm text-body-sm text-on-surface">@ekran.Baslik</span>
+                <span class="material-symbols-outlined text-[18px] text-on-surface-variant ml-auto">chevron_right</span>
+            </a>
+        }
+    </div>
+</div>
+
+<!-- Henüz olmayan modüller: tasarımda var, veri modeli yok -->
+<div class="m3-card p-6 mb-8">
+    <h2 class="@kartBasligi">@L["Settings_ComingSoonSection"]</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+        @foreach (var modul in henuzYok)
+        {
+            <div class="flex items-center gap-3 p-4 rounded-xl bg-surface-container opacity-60" title="@L["ComingSoon"]">
+                <span class="material-symbols-outlined text-[20px] text-on-surface-variant">@modul.Ikon</span>
+                <span class="font-body-sm text-body-sm text-on-surface-variant">@modul.Baslik</span>
+                <span class="chip-neutral ml-auto">@L["ComingSoon"]</span>
+            </div>
+        }
+    </div>
+    <p class="field-hint">@L["Settings_ComingSoonNote"]</p>
+</div>

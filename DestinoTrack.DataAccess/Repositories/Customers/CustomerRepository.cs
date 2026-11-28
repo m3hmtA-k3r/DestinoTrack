@@ -86,6 +86,15 @@ namespace DestinoTrack.DataAccess.Repositories.Customers
         }
 
 
+        public async Task<bool> BelongsToBranchCountryAsync(Guid customerId, Guid branchId)
+        {
+            // Tek sorgu: şubenin ülkesi City üzerinden okunuyor, müşterininkiyle karşılaştırılıyor.
+            // Kayıt belleğe çekilmiyor, veritabanına yalnız "var mı?" sorusu gidiyor
+            return await _context.Branches
+                .AnyAsync(b => b.Id == branchId
+                               && _context.Customers.Any(c => c.Id == customerId && c.CountryId == b.City.CountryId));
+        }
+
         public async Task<Dictionary<AccountStatus, int>> GetCountsByStatusAsync()
         {
             return await _context.Customers

@@ -161,10 +161,14 @@
         <div class="empty-state">
             <span class="material-symbols-outlined text-[48px] text-outline">search_off</span>
             <p class="font-body-sm text-body-sm text-on-surface-variant">@L["NoResults"]</p>
-            <a asp-action="Index" class="btn-tonal">
-                <span class="material-symbols-outlined text-[20px]">filter_alt_off</span>
-                <span>@L["ClearFilter"]</span>
-            </a>
+            @* Bağlantı DEĞİL form: süzgeç oturumda tutuluyor, GET ile Index'e dönmek onu temizlemiyordu.
+               Boş POST bütün parametreleri null geçirir, Filter da anahtarları siler *@
+            <form asp-action="Filter" method="post">
+                <button type="submit" class="btn-tonal">
+                    <span class="material-symbols-outlined text-[20px]">filter_alt_off</span>
+                    <span>@L["ClearFilter"]</span>
+                </button>
+            </form>
         </div>
     }
     else

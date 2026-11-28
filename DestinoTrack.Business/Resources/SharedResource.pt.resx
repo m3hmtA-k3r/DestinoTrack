@@ -272,6 +272,7 @@
   <data name="BarcodeValueInvalid" xml:space="preserve"><value>O valor a codificar como código de barras não é válido.</value></data>
   <data name="CustomerNotFound" xml:space="preserve"><value>Cliente não encontrado.</value></data>
   <data name="CustomerNotActive" xml:space="preserve"><value>A conta do cliente não está ativa; não é possível criar uma carga para este cliente.</value></data>
+  <data name="CustomerBranchCountryMismatch" xml:space="preserve"><value>O cliente selecionado não está registado no país desta filial.</value></data>
   <data name="CargoCreatedMovement" xml:space="preserve"><value>Registro de carga criado.</value></data>
   <data name="CourierInvalid" xml:space="preserve"><value>O funcionário selecionado não é um entregador ativo.</value></data>
   <data name="CargoNotAssignedToCourier" xml:space="preserve"><value>Esta carga está atribuída a outro entregador.</value></data>
@@ -777,6 +778,35 @@
   <data name="Menu_SystemSettings" xml:space="preserve">
     <value>Configurações do sistema</value>
   </data>
+  <data name="Settings_ReadOnlyNote" xml:space="preserve"><value>Este ecrã é só de leitura. Os valores vêm da configuração (appsettings / variáveis de ambiente) e não podem ser alterados aqui.</value></data>
+  <data name="Settings_CargoSection" xml:space="preserve"><value>Expedição e Entrega</value></data>
+  <data name="Settings_TrackCodePrefix" xml:space="preserve"><value>Prefixo do número de rastreio</value></data>
+  <data name="Settings_MaxDeliveryAttempts" xml:space="preserve"><value>Máximo de tentativas de entrega</value></data>
+  <data name="Settings_MaxDeliveryAttemptsHint" xml:space="preserve"><value>O processo de devolução inicia-se ao atingir este número</value></data>
+  <data name="Settings_PageSize" xml:space="preserve"><value>Tamanho de página das listas</value></data>
+  <data name="Settings_SecuritySection" xml:space="preserve"><value>Segurança</value></data>
+  <data name="Settings_PasswordLength" xml:space="preserve"><value>Pelo menos {0} caracteres</value></data>
+  <data name="Settings_RequireUppercase" xml:space="preserve"><value>Letra maiúscula</value></data>
+  <data name="Settings_RequireLowercase" xml:space="preserve"><value>Letra minúscula</value></data>
+  <data name="Settings_RequireDigit" xml:space="preserve"><value>Número</value></data>
+  <data name="Settings_RequireSymbol" xml:space="preserve"><value>Símbolo</value></data>
+  <data name="Settings_LockoutPolicy" xml:space="preserve"><value>Bloqueio de conta</value></data>
+  <data name="Settings_LockoutValue" xml:space="preserve"><value>{1} minutos após {0} tentativas falhadas</value></data>
+  <data name="Settings_LabelSection" xml:space="preserve"><value>Etiqueta e Código de Barras</value></data>
+  <data name="Settings_BarcodeHeight" xml:space="preserve"><value>Altura do código de barras</value></data>
+  <data name="Settings_BarcodeMargin" xml:space="preserve"><value>Margem do código de barras</value></data>
+  <data name="Settings_QrSize" xml:space="preserve"><value>Tamanho do QR</value></data>
+  <data name="Settings_QrMargin" xml:space="preserve"><value>Margem do QR</value></data>
+  <data name="Settings_PublicTrackingUrl" xml:space="preserve"><value>URL de rastreio público</value></data>
+  <data name="Settings_NotConfigured" xml:space="preserve"><value>Não configurado</value></data>
+  <data name="Settings_LanguagesSection" xml:space="preserve"><value>Idiomas</value></data>
+  <data name="Settings_RolesSection" xml:space="preserve"><value>Funções e Acessos</value></data>
+  <data name="Settings_RolePanelColumn" xml:space="preserve"><value>Painel</value></data>
+  <data name="Settings_ManagementSection" xml:space="preserve"><value>Ecrãs de gestão</value></data>
+  <data name="Settings_ComingSoonSection" xml:space="preserve"><value>Ainda não disponível</value></data>
+  <data name="Settings_NotificationTemplates" xml:space="preserve"><value>Modelos de notificação e SMS</value></data>
+  <data name="Settings_ApiIntegrations" xml:space="preserve"><value>Integrações de API de marketplace</value></data>
+  <data name="Settings_ComingSoonNote" xml:space="preserve"><value>Estes módulos ainda não têm modelo de dados. Constam do design mas estão fora de âmbito; estão aqui marcados de forma explícita para que nada pareça funcional sem o ser.</value></data>
   <data name="Menu_UserSettings" xml:space="preserve">
     <value>Usuários e acesso</value>
   </data>

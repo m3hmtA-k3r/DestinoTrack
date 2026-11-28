@@ -9,7 +9,9 @@
     var navBase = "flex items-center gap-3 px-4 py-3 rounded-xl transition-all";
     var navPassive = navBase + " text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface";
     var navActive = navBase + " bg-primary-container text-on-primary font-headline-sm";
-    var navDisabled = navBase + " text-on-surface-variant opacity-40 cursor-not-allowed";
+
+    // navDisabled KALDIRILDI (28.11): menüdeki son pasif madde "Sistem Ayarları" da açıldı,
+    // artık her başlık gerçek bir ekrana gidiyor. Yeni pasif madde gerekirse geri eklenir
 }
 <!DOCTYPE html>
 <html lang="@currentLang">
@@ -95,10 +97,10 @@
                     <span class="font-body-sm text-body-sm">@L["PriceRules"]</span>
                 </a>
 
-                <span class="@navDisabled" title="@L["ComingSoon"]">
+                <a asp-area="Admin" asp-controller="Settings" asp-action="Index" class="@(controller == "Settings" ? navActive : navPassive)">
                     <span class="material-symbols-outlined text-[20px]">settings</span>
                     <span class="font-body-sm text-body-sm">@L["Menu_SystemSettings"]</span>
-                </span>
+                </a>
             </nav>
 
 

@@ -121,7 +121,12 @@ namespace DestinoTrack.WebUI.Areas.Admin.Controllers
             }
             catch (ValidationException ex)
             {
-                TempData["Error"] = ex.Message;
+                // UpdateAsync'in attığı TEK doğrulama hatası araç-şube uyuşmazlığı.
+                // Listeye yönlendirmek kullanıcının girdiği veriyi siliyordu: forma dön, mesajı alanın altına koy
+                ModelState.AddModelError(nameof(UpdateEmployeeDto.VehicleId), ex.Message);
+                await YukleFormListeleriAsync();
+
+                return View(updateEmployeeDto);
             }
 
             return RedirectToAction(nameof(Index));
@@ -176,6 +181,10 @@ namespace DestinoTrack.WebUI.Areas.Admin.Controllers
                 {
                     "DuplicateEmail" or "InvalidEmail" or "InvalidUserName" => nameof(CreateEmployeeDto.Email),
                     _ when error.Code.StartsWith("Password") => nameof(CreateEmployeeDto.Password),
+
+                    // Servis kendi kuralını alan adıyla kodluyor (araç-şube uyuşmazlığı):
+                    // eşlenmezse mesaj alanın altında değil üstteki özette çıkar
+                    nameof(CreateEmployeeDto.VehicleId) => nameof(CreateEmployeeDto.VehicleId),
                     _ => string.Empty
                 };
 

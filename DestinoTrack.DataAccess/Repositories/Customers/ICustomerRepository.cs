@@ -19,6 +19,10 @@ namespace DestinoTrack.DataAccess.Repositories.Customers
         // reddediyor,) · yalnız paketin teslim alındığı ülkenin müşterileri 
         Task<List<Customer>> GetActiveByCountryAsync(Guid countryId);
 
+        // Sunucu tarafı: gişedeki ülke süzgeci yalnız GİZLER, kuralı bu uygular (D110).
+        // IVehicleRepository.BelongsToBranchAsync ile aynı kalıp
+        Task<bool> BelongsToBranchCountryAsync(Guid customerId, Guid branchId);
+
 
         // Admin müşteri listesi: durum · tür · arama (ünvan, kod, vergi no) + sayfalama.
         // Onay bekleyenler başta — işlem bekleyen kayıt listenin dibinde kaybolmasın
