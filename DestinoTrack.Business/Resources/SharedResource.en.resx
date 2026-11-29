@@ -1135,6 +1135,7 @@
   <data name="Summary_ArrivedToday" xml:space="preserve"><value>Arrived today</value></data>
   <data name="Summary_DispatchedToday" xml:space="preserve"><value>Dispatched today</value></data>
   <data name="Summary_DeliveredToday" xml:space="preserve"><value>Delivered today</value></data>
+  <data name="Summary_VsYesterday" xml:space="preserve"><value>vs yesterday</value></data>
   <data name="Summary_Issues" xml:space="preserve"><value>With issues</value></data>
   <data name="Summary_TotalCargo" xml:space="preserve"><value>Total Cargo</value></data>
   <data name="Summary_ActiveCargo" xml:space="preserve"><value>Active Cargo</value></data>
@@ -1149,6 +1150,7 @@
   <data name="Summary_DeliveryPerformance" xml:space="preserve"><value>Staff Delivery Performance</value></data>
   <data name="Summary_DeliveredCount" xml:space="preserve"><value>Delivered</value></data>
   <data name="Summary_FailedAttempts" xml:space="preserve"><value>Failed attempts</value></data>
+  <data name="Summary_TodayOperations" xml:space="preserve"><value>Operations today</value></data>
   <data name="Summary_NoDeliveryYet" xml:space="preserve"><value>No delivery records yet</value></data>
   <data name="Summary_BranchesStaff" xml:space="preserve"><value>Branches and Staff</value></data>
   <data name="Summary_OnTimeRate" xml:space="preserve"><value>On-Time Delivery Rate</value></data>
@@ -1158,6 +1160,11 @@
   <data name="Summary_OnTimeDelivered" xml:space="preserve"><value>On time</value></data>
   <data name="Summary_LateDelivered" xml:space="preserve"><value>Late</value></data>
   <data name="Summary_OnTimeBasis" xml:space="preserve"><value>of delivered cargo</value></data>
+  <data name="Summary_DeliveryQuality" xml:space="preserve"><value>Delivery quality</value></data>
+  <data name="Summary_AvgDeliveryTime" xml:space="preserve"><value>Average delivery time</value></data>
+  <data name="Summary_DayUnit" xml:space="preserve"><value>days</value></data>
+  <data name="Summary_ReturnRate" xml:space="preserve"><value>Return rate</value></data>
+  <data name="Summary_Returned" xml:space="preserve"><value>Returned</value></data>
   <data name="NoCargoInLast7Days" xml:space="preserve"><value>No shipments accepted in the last 7 days</value></data>
   <data name="RecentMovements" xml:space="preserve"><value>Recent movements</value></data>
   <data name="Attempt" xml:space="preserve"><value>Attempt</value></data>

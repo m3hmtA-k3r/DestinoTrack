@@ -1,33 +1,30 @@
 ﻿@model BranchSummaryDto
 
-@* VC4 · Dashboard view — panoda tek kart içinde dört rakam.
-   `Default` şube ekranının BAŞLIĞI (dört büyük kart); panoda VC3 zaten dört kart basıyor,
-   aynısını tekrarlamak görsel gürültü olurdu. Veri aynı servis metodundan, yalnız çizim farklı. *@
+@* VC4 · Dashboard view — panoda TEK kart içinde dört rakam.
+   `Default` şube ekranının başlığı (dört büyük kart); panoda VC3 zaten dört kart basıyor,
+   aynısını tekrarlamak görsel gürültü olurdu. Veri aynı servis metodundan, yalnız çizim farklı.
+   Okuma düzeni `_StatCard` ile AYNI — etiket üstte, değer altında: tek sayfada iki farklı
+   okuma sırası olmasın. Kendi kartı olmadığı için partial değil, dizi + döngü *@
+@{
+    var kartlar = new (string Etiket, int Sayi)[]
+    {
+        (L["Employees"].Value,      Model.EmployeeCount),
+        (L["Couriers"].Value,       Model.CourierCount),
+        (L["TotalCapacity"].Value,  Model.TotalCapacity),
+        (L["TotalDockCount"].Value, Model.TotalDockCount)
+    };
+}
 
 <div class="m3-card p-6 mb-8">
     <h2 class="font-headline-sm text-headline-sm text-on-surface mb-4">@L["Summary_BranchesStaff"]</h2>
 
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-
-        <div class="flex flex-col">
-            <div class="font-headline-sm text-headline-sm text-on-surface leading-none">@Model.EmployeeCount.ToString("N0")</div>
-            <div class="font-label-md text-label-md text-on-surface-variant truncate">@L["Employees"]</div>
-        </div>
-
-        <div class="flex flex-col">
-            <div class="font-headline-sm text-headline-sm text-on-surface leading-none">@Model.CourierCount.ToString("N0")</div>
-            <div class="font-label-md text-label-md text-on-surface-variant truncate">@L["Couriers"]</div>
-        </div>
-
-        <div class="flex flex-col">
-            <div class="font-headline-sm text-headline-sm text-on-surface leading-none">@Model.TotalCapacity.ToString("N0")</div>
-            <div class="font-label-md text-label-md text-on-surface-variant truncate">@L["TotalCapacity"]</div>
-        </div>
-
-        <div class="flex flex-col">
-            <div class="font-headline-sm text-headline-sm text-on-surface leading-none">@Model.TotalDockCount.ToString("N0")</div>
-            <div class="font-label-md text-label-md text-on-surface-variant truncate">@L["TotalDockCount"]</div>
-        </div>
-
+        @foreach (var kart in kartlar)
+        {
+            <div class="flex flex-col gap-1.5 min-w-0">
+                <span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider truncate">@kart.Etiket</span>
+                <span class="font-headline-sm text-headline-sm text-on-surface leading-none">@kart.Sayi.ToString("N0")</span>
+            </div>
+        }
     </div>
 </div>

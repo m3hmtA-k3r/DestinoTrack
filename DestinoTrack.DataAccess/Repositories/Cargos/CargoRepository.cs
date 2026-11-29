@@ -258,12 +258,13 @@ namespace DestinoTrack.DataAccess.Repositories.Cargos
             return liste.Select(x => (x.Id, x.Ad, x.Teslim, x.Basarisiz)).ToList();
         }
 
-        public async Task<(int Delivered, int OnTime)> CountOnTimeDeliveredScopedAsync(Guid? branchId,
-                                   Guid? countryId, Guid? customerId, Guid? userId,
+        public async Task<(int Delivered, int OnTime, double? AverageMinutes, int Returned)> GetDeliveryQualityScopedAsync(
+                                   Guid? branchId, Guid? countryId, Guid? customerId, Guid? userId,
                                    Guid? courierEmployeeId, bool unrestricted)
         {
-            var teslim = Scoped(branchId, countryId, customerId, userId, courierEmployeeId, unrestricted)
-                .Where(c => c.CargoStatus == CargoStatus.Delivered);
+            var kapsam = Scoped(branchId, countryId, customerId, userId, courierEmployeeId, unrestricted);
+
+            var teslim = kapsam.Where(c => c.CargoStatus == CargoStatus.Delivered);
 
             var toplam = await teslim.CountAsync();
 
@@ -273,7 +274,27 @@ namespace DestinoTrack.DataAccess.Repositories.Cargos
                 .Any(m => m.CargoStatus == CargoStatus.Delivered
                           && m.MovementDate <= c.EstimatedArrivalDate));
 
-            return (toplam, zamaninda);
+            // Ortalama süre KABULDEN TESLİM HAREKETİNE. `Delivery.DeliveredAt` kullanılmıyor:
+            // zamanında teslim oranı da hareketten okuyor (D95), iki rapor aynı kargoya iki süre veremez.
+            // DAKİKA cinsinden ölçülüyor — saat ölçüsü sınır geçişi sayar, 90 dakikalık teslimi
+            // 1 ya da 2 gösterirdi. Boş kümede SQL AVG NULL döner, `double?` projeksiyonu bu yüzden şart.
+            //
+            // `SelectMany` ile hareketlere İNİLİYOR, kargo içinde `Max` alınmıyor: SQL Server
+            // bir toplamanın (AVG) içinde alt sorgu kabul etmiyor ve o biçim çalışma anında
+            // çeviri hatası veriyordu. Bu biçim düz bir JOIN + AVG'ye çevriliyor; kargo başına
+            // TEK teslim hareketi olduğu garantisi (Delivered'ın çıkış geçişi yok) sayesinde
+            // satır sayısı değişmiyor — zamanında sayımının yaslandığı garantinin aynısı
+            var ortalamaDakika = await teslim
+                .SelectMany(c => c.Movements
+                    .Where(m => m.CargoStatus == CargoStatus.Delivered)
+                    .Select(m => (double?)EF.Functions.DateDiffMinute(c.ShipmentDate, m.MovementDate)))
+                .AverageAsync();
+
+            // İade, teslim sorgusunun DIŞINDA: zamanında teslim oranının paydasına girmiyor
+            // ama iade oranının paydasına giriyor. Aynı kapsam nesnesinden türüyor
+            var iade = await kapsam.CountAsync(c => c.CargoStatus == CargoStatus.ReturnedToSender);
+
+            return (toplam, zamaninda, ortalamaDakika, iade);
         }
 
 

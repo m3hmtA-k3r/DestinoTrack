@@ -1135,6 +1135,7 @@
   <data name="Summary_ArrivedToday" xml:space="preserve"><value>Bugün Gelen</value></data>
   <data name="Summary_DispatchedToday" xml:space="preserve"><value>Bugün Çıkan</value></data>
   <data name="Summary_DeliveredToday" xml:space="preserve"><value>Bugün Teslim Edilen</value></data>
+  <data name="Summary_VsYesterday" xml:space="preserve"><value>düne göre</value></data>
   <data name="Summary_Issues" xml:space="preserve"><value>Sorunlu</value></data>
   <data name="Summary_TotalCargo" xml:space="preserve"><value>Toplam Kargo</value></data>
   <data name="Summary_ActiveCargo" xml:space="preserve"><value>Aktif Kargo</value></data>
@@ -1149,6 +1150,7 @@
   <data name="Summary_DeliveryPerformance" xml:space="preserve"><value>Personel Teslimat Performansı</value></data>
   <data name="Summary_DeliveredCount" xml:space="preserve"><value>Teslim</value></data>
   <data name="Summary_FailedAttempts" xml:space="preserve"><value>Başarısız Deneme</value></data>
+  <data name="Summary_TodayOperations" xml:space="preserve"><value>Bugünkü İşlem</value></data>
   <data name="Summary_NoDeliveryYet" xml:space="preserve"><value>Henüz teslimat kaydı yok</value></data>
   <data name="Summary_BranchesStaff" xml:space="preserve"><value>Şube ve Personel</value></data>
   <data name="Summary_OnTimeRate" xml:space="preserve"><value>Zamanında Teslim Oranı</value></data>
@@ -1158,6 +1160,11 @@
   <data name="Summary_OnTimeDelivered" xml:space="preserve"><value>Zamanında</value></data>
   <data name="Summary_LateDelivered" xml:space="preserve"><value>Geç Teslim</value></data>
   <data name="Summary_OnTimeBasis" xml:space="preserve"><value>teslim edilen kargolarda</value></data>
+  <data name="Summary_DeliveryQuality" xml:space="preserve"><value>Teslimat Kalitesi</value></data>
+  <data name="Summary_AvgDeliveryTime" xml:space="preserve"><value>Ortalama Teslimat Süresi</value></data>
+  <data name="Summary_DayUnit" xml:space="preserve"><value>gün</value></data>
+  <data name="Summary_ReturnRate" xml:space="preserve"><value>İade Oranı</value></data>
+  <data name="Summary_Returned" xml:space="preserve"><value>İade</value></data>
   <data name="NoCargoInLast7Days" xml:space="preserve"><value>Son 7 günde kargo kabul edilmemiş</value></data>
   <data name="RecentMovements" xml:space="preserve"><value>Son Hareketler</value></data>
   <data name="Attempt" xml:space="preserve"><value>Deneme</value></data>

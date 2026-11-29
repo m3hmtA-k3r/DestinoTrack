@@ -721,13 +721,18 @@ namespace DestinoTrack.Business.Services.Cargos
             // olan kullanıcı (Manager) ülke toplamını görür. İkisi de yoksa üretilecek sayı yok
             Dictionary<CargoStatus, int> bugun;
 
+            // Dün AYNI kapsamdan ve AYNI metottan okunuyor: trend iki farklı kuralı karşılaştırmasın
+            Dictionary<CargoStatus, int> dun;
+
             if (_currentUser.BranchId is not null)
             {
-                bugun = await _cargoMovementRepository.CountTodayByNewStatusAsync(_currentUser.BranchId.Value);
+                bugun = await _cargoMovementRepository.CountDayByNewStatusAsync(_currentUser.BranchId.Value);
+                dun = await _cargoMovementRepository.CountDayByNewStatusAsync(_currentUser.BranchId.Value, daysAgo: 1);
             }
             else if (scope.CountryId is not null)
             {
-                bugun = await _cargoMovementRepository.CountTodayByCountryAsync(scope.CountryId.Value);
+                bugun = await _cargoMovementRepository.CountDayByCountryAsync(scope.CountryId.Value);
+                dun = await _cargoMovementRepository.CountDayByCountryAsync(scope.CountryId.Value, daysAgo: 1);
             }
             else
             {
@@ -739,6 +744,11 @@ namespace DestinoTrack.Business.Services.Cargos
                 ArrivedToday = Adet(bugun, CargoStatus.AtDestinationBranch),
                 DispatchedToday = Adet(bugun, CargoStatus.AtOriginBranch),
                 DeliveredToday = Adet(bugun, CargoStatus.Delivered),
+
+                // Trend yalnız bu üç kartta: ötekiler kümülatif, "düne göre" anlamı taşımaz
+                ArrivedYesterday = Adet(dun, CargoStatus.AtDestinationBranch),
+                DispatchedYesterday = Adet(dun, CargoStatus.AtOriginBranch),
+                DeliveredYesterday = Adet(dun, CargoStatus.Delivered),
 
                 OnDelivery = await _cargoRepository.CountByStatusScopedAsync(
                     scope.BranchId, scope.CountryId, scope.CustomerId, scope.UserId, scope.CourierEmployeeId,
@@ -1011,11 +1021,20 @@ namespace DestinoTrack.Business.Services.Cargos
                 scope.BranchId, scope.CountryId, scope.CustomerId, scope.UserId, scope.CourierEmployeeId,
                 scope.IsUnrestricted, take);
 
+            // Günlük işlem sayısı YALNIZ bu satırlar için soruluyor: tablo zaten ilk `take` kişiyi
+            // gösteriyor, bütün personelin bugününü çekmek boşa iş olurdu
+            var bugunku = await _cargoMovementRepository.CountTodayByEmployeeAsync(
+                liste.Select(x => x.EmployeeId).ToList());
+
             var satirlar = liste.Select(x => new EmployeeDeliveryDto
             {
                 EmployeeName = x.EmployeeName,
                 DeliveredCount = x.DeliveredCount,
-                FailedAttemptCount = x.FailedAttemptCount
+                FailedAttemptCount = x.FailedAttemptCount,
+
+                // Sözlükte yoksa bugün hiç hareket yazmamış: sıfır BURADA yerleştiriliyor,
+                // sorgu sıfır satırı üretmiyor (var olmayan satır ile sıfır karışmasın)
+                TodayMovementCount = bugunku.GetValueOrDefault(x.EmployeeId)
             }).ToList();
 
             return new DeliveryPerformanceDto
@@ -1037,9 +1056,13 @@ namespace DestinoTrack.Business.Services.Cargos
                 return null;
             }
 
-            var (teslim, zamaninda) = await _cargoRepository.CountOnTimeDeliveredScopedAsync(
+            var (teslim, zamaninda, ortalamaDakika, iade) = await _cargoRepository.GetDeliveryQualityScopedAsync(
                 scope.BranchId, scope.CountryId, scope.CustomerId, scope.UserId, scope.CourierEmployeeId,
                 scope.IsUnrestricted);
+
+            // İade oranının paydası SONUÇLANANLAR — panodaki teslimat oranıyla (D91) aynı payda.
+            // Zaten onun tümleyeni: ikinci bir kural yazmıyoruz, aynı iki sayımdan türüyor (D128)
+            var sonuclanan = teslim + iade;
 
             return new SlaSummaryDto
             {
@@ -1048,7 +1071,14 @@ namespace DestinoTrack.Business.Services.Cargos
                 Late = teslim - zamaninda,
 
                 // Hiç teslim edilmiş kargo yoksa oran YOK: sıfıra bölme değil, anlamsız olduğu için
-                OnTimeRate = teslim == 0 ? null : (double)zamaninda / teslim
+                OnTimeRate = teslim == 0 ? null : (double)zamaninda / teslim,
+
+                // Dakika GÜNE burada çevriliyor: depo ölçtüğü birimi döndürür, sunum birimini
+                // servis seçer. Görünüm biçimlendirir, hesaplamaz
+                AverageDays = ortalamaDakika is null ? null : ortalamaDakika.Value / 1440d,
+
+                Returned = iade,
+                ReturnRate = sonuclanan == 0 ? null : (double)iade / sonuclanan
             };
         }
 

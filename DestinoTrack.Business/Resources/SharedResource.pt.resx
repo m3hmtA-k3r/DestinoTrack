@@ -1135,6 +1135,7 @@
   <data name="Summary_ArrivedToday" xml:space="preserve"><value>Chegaram hoje</value></data>
   <data name="Summary_DispatchedToday" xml:space="preserve"><value>Expedidos hoje</value></data>
   <data name="Summary_DeliveredToday" xml:space="preserve"><value>Entregues hoje</value></data>
+  <data name="Summary_VsYesterday" xml:space="preserve"><value>vs. ontem</value></data>
   <data name="Summary_Issues" xml:space="preserve"><value>Com problemas</value></data>
   <data name="Summary_TotalCargo" xml:space="preserve"><value>Total de Cargas</value></data>
   <data name="Summary_ActiveCargo" xml:space="preserve"><value>Cargas Ativas</value></data>
@@ -1149,6 +1150,7 @@
   <data name="Summary_DeliveryPerformance" xml:space="preserve"><value>Desempenho de Entrega do Pessoal</value></data>
   <data name="Summary_DeliveredCount" xml:space="preserve"><value>Entregues</value></data>
   <data name="Summary_FailedAttempts" xml:space="preserve"><value>Tentativas falhadas</value></data>
+  <data name="Summary_TodayOperations" xml:space="preserve"><value>Operações hoje</value></data>
   <data name="Summary_NoDeliveryYet" xml:space="preserve"><value>Ainda não há registos de entrega</value></data>
   <data name="Summary_BranchesStaff" xml:space="preserve"><value>Filiais e Pessoal</value></data>
   <data name="Summary_OnTimeRate" xml:space="preserve"><value>Taxa de Entrega no Prazo</value></data>
@@ -1158,6 +1160,11 @@
   <data name="Summary_OnTimeDelivered" xml:space="preserve"><value>No prazo</value></data>
   <data name="Summary_LateDelivered" xml:space="preserve"><value>Atrasadas</value></data>
   <data name="Summary_OnTimeBasis" xml:space="preserve"><value>das cargas entregues</value></data>
+  <data name="Summary_DeliveryQuality" xml:space="preserve"><value>Qualidade da entrega</value></data>
+  <data name="Summary_AvgDeliveryTime" xml:space="preserve"><value>Tempo médio de entrega</value></data>
+  <data name="Summary_DayUnit" xml:space="preserve"><value>dias</value></data>
+  <data name="Summary_ReturnRate" xml:space="preserve"><value>Taxa de devolução</value></data>
+  <data name="Summary_Returned" xml:space="preserve"><value>Devolvido</value></data>
   <data name="NoCargoInLast7Days" xml:space="preserve"><value>Nenhuma encomenda aceite nos últimos 7 dias</value></data>
   <data name="RecentMovements" xml:space="preserve"><value>Movimentos recentes</value></data>
   <data name="Attempt" xml:space="preserve"><value>Tentativa</value></data>

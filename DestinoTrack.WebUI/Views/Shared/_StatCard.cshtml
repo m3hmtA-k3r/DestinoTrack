@@ -1,0 +1,33 @@
+﻿@model StatCardViewModel
+
+@* Panolardaki TEK sayı kartı. Altı görünüm bu işaretlemeyi kopyalıyordu; kural artık burada.
+   Stitch tasarımındaki düzen: etiket ÜSTTE küçük büyük harf, sayı altında büyük,
+   ikon sağ üstte rozet. Kart beyaz (surface-container-lowest) — sayfa zemininden ayrışsın. *@
+<div class="m3-card p-5 flex items-start justify-between gap-3">
+    <div class="min-w-0 flex flex-col gap-1.5">
+        <span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider truncate">@Model.Label</span>
+        <span class="font-headline-lg text-headline-lg text-on-surface leading-none">@Model.Value</span>
+
+        @* Alt satır isteğe bağlı: boşsa hiç basılmıyor, boş yer tutucu bırakmıyoruz *@
+        @if (!string.IsNullOrWhiteSpace(Model.Caption))
+        {
+            <span class="font-body-sm text-body-sm text-on-surface-variant truncate">@Model.Caption</span>
+        }
+
+        @* Trend çipi RENKLE iyi/kötü DEMİYOR (D127): bu sayılarda artış her zaman iyi,
+           azalış her zaman kötü değil. Yön ikonu yönü söyler, yargıyı okuyan verir *@
+        @if (Model.Trend is not null)
+        {
+            var fark = Model.Trend.Value;
+            <span class="chip-neutral w-fit">
+                <span class="material-symbols-outlined text-[14px]">@(fark > 0 ? "trending_up" : fark < 0 ? "trending_down" : "trending_flat")</span>
+                <span>@(fark > 0 ? "+" : "")@fark.ToString("N0") · @L["Summary_VsYesterday"]</span>
+            </span>
+        }
+    </div>
+
+    @* Uyarı rozeti yalnız dikkat isteyen sayıda: süs değil, işaret *@
+    <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 @(Model.IsWarning ? "bg-error-container text-on-error-container" : "bg-primary-container text-on-primary")">
+        <span class="material-symbols-outlined text-[20px]">@Model.Icon</span>
+    </div>
+</div>

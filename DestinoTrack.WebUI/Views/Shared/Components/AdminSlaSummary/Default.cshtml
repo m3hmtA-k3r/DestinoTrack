@@ -1,41 +1,72 @@
 ﻿@model SlaSummaryDto
 
-<div class="m3-card p-6 mb-8">
-    <h2 class="font-headline-sm text-headline-sm text-on-surface mb-4">@L["Summary_OnTimeRate"]</h2>
+@* VC · AdminSlaSummary — rapor sayfasının ilk kartı: teslimat KALİTESİ.
+   Üç başlık sayısı (zamanında teslim oranı · ortalama süre · iade oranı), altında kırılım.
 
-    @if (Model.Delivered == 0)
+   Okuma düzeni `_StatCard` ve VC4 Dashboard ile AYNI — etiket üstte, değer altında (C2a).
+   Bu dosya C2a turunda atlanmıştı: panodaki kartlar yeni düzene geçerken rapor sayfası
+   eski düzende kalmıştı, yani aynı sistemin iki sayfası iki dil konuşuyordu.
+
+   İade oranı, panodaki teslimat oranının (D91) TAM TÜMLEYENİ. Case §7 ayrı istediği için
+   gösteriliyor ama ikinci bir kural yazılmadı: aynı iki sayımdan türüyor (D128).
+   Ortalama süre kabulden TESLİM HAREKETİNE — zamanında teslim oranıyla aynı kaynak (D95). *@
+@{
+    var basliklar = new (string Etiket, string Deger, string Alt)[]
     {
-        @* Hiç teslim edilmiş kargo yoksa oran yok — %0 yazmak "hiçbiri zamanında değildi" demek olurdu *@
+        (L["Summary_OnTimeRate"].Value,
+         Model.OnTimeRate is null ? "—" : Model.OnTimeRate.Value.ToString("P1"),
+         $"{Model.OnTime:N0} / {Model.Delivered:N0} · {L["Summary_OnTimeBasis"].Value}"),
+
+        (L["Summary_AvgDeliveryTime"].Value,
+         Model.AverageDays is null ? "—" : $"{Model.AverageDays.Value:N1} {L["Summary_DayUnit"].Value}",
+         $"{Model.Delivered:N0} · {L["Summary_OnTimeBasis"].Value}"),
+
+        (L["Summary_ReturnRate"].Value,
+         Model.ReturnRate is null ? "—" : Model.ReturnRate.Value.ToString("P1"),
+         $"{Model.Returned:N0} / {Model.Delivered + Model.Returned:N0} · {L["Summary_FinalizedBasis"].Value}")
+    };
+
+    var kirilim = new (string Etiket, int Sayi)[]
+    {
+        (L["Summary_OnTimeDelivered"].Value, Model.OnTime),
+        (L["Summary_LateDelivered"].Value,   Model.Late),
+        (L["CargoStatus_Delivered"].Value,   Model.Delivered),
+        (L["Summary_Returned"].Value,        Model.Returned)
+    };
+}
+
+<div class="m3-card p-6 mb-8">
+    <h2 class="font-headline-sm text-headline-sm text-on-surface mb-4">@L["Summary_DeliveryQuality"]</h2>
+
+    @if (Model.Delivered == 0 && Model.Returned == 0)
+    {
+        @* Hiç SONUÇLANMIŞ kargo yoksa üç oranın üçü de anlamsız — %0 yazmak
+           "hiçbiri zamanında değildi" demek olurdu. Koşul ikisini birden soruyor:
+           teslimi 0 ama iadesi olan bir kapsamda iade oranı ANLAMLI (%100) *@
         <p class="font-body-md text-body-md text-on-surface-variant">@L["NoCargoInSystem"]</p>
     }
     else
     {
-        <div class="flex flex-wrap items-end gap-8">
-
-            <div class="flex flex-col">
-                <div class="font-display-sm text-display-sm text-on-surface leading-none">
-                    @(Model.OnTimeRate is null ? "—" : Model.OnTimeRate.Value.ToString("P1"))
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-6">
+            @foreach (var baslik in basliklar)
+            {
+                <div class="flex flex-col gap-1.5 min-w-0">
+                    <span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider truncate">@baslik.Etiket</span>
+                    <span class="font-headline-lg text-headline-lg text-on-surface leading-none">@baslik.Deger</span>
+                    <span class="font-body-sm text-body-sm text-on-surface-variant truncate">@baslik.Alt</span>
                 </div>
-                <div class="font-body-sm text-body-sm text-on-surface-variant mt-1">
-                    @Model.OnTime.ToString("N0") / @Model.Delivered.ToString("N0") · @L["Summary_OnTimeBasis"]
+            }
+        </div>
+
+        @* Kırılım ayrı bir blok: üstteki üçü ORAN, bunlar ADET. Çizgi ikisini ayırıyor *@
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-5 border-t border-outline-variant">
+            @foreach (var kart in kirilim)
+            {
+                <div class="flex flex-col gap-1.5 min-w-0">
+                    <span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider truncate">@kart.Etiket</span>
+                    <span class="font-headline-sm text-headline-sm text-on-surface leading-none">@kart.Sayi.ToString("N0")</span>
                 </div>
-            </div>
-
-            <div class="flex flex-col">
-                <div class="font-headline-sm text-headline-sm text-on-surface leading-none">@Model.OnTime.ToString("N0")</div>
-                <div class="font-label-md text-label-md text-on-surface-variant">@L["Summary_OnTimeDelivered"]</div>
-            </div>
-
-            <div class="flex flex-col">
-                <div class="font-headline-sm text-headline-sm text-on-surface leading-none">@Model.Late.ToString("N0")</div>
-                <div class="font-label-md text-label-md text-on-surface-variant">@L["Summary_LateDelivered"]</div>
-            </div>
-
-            <div class="flex flex-col">
-                <div class="font-headline-sm text-headline-sm text-on-surface leading-none">@Model.Delivered.ToString("N0")</div>
-                <div class="font-label-md text-label-md text-on-surface-variant">@L["CargoStatus_Delivered"]</div>
-            </div>
-
+            }
         </div>
     }
 </div>

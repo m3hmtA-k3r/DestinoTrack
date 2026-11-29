@@ -76,7 +76,11 @@ namespace DestinoTrack.DataAccess.Repositories.Cargos
                                    Guid? branchId, Guid? countryId, Guid? customerId, Guid? userId,
                                    Guid? courierEmployeeId, bool unrestricted, int take);
 
-        Task<(int Delivered, int OnTime)> CountOnTimeDeliveredScopedAsync(Guid? branchId, Guid? countryId,
+        // Rapor · teslimat KALİTESİ: kaç teslim · kaçı zamanında · ortalama kaç dakikada · kaç iade.
+        // Dördü tek metotta çünkü dördü tek soruyu yanıtlıyor ve aynı kapsamdan geçiyor;
+        // iade sayısı ayrı metotta durursa aynı kapsam iki yerde kurulur (D47–D50)
+        Task<(int Delivered, int OnTime, double? AverageMinutes, int Returned)> GetDeliveryQualityScopedAsync(
+                                   Guid? branchId, Guid? countryId,
                                    Guid? customerId, Guid? userId, Guid? courierEmployeeId, bool unrestricted);
 
 
