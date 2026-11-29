@@ -19,17 +19,26 @@
     @await Component.InvokeAsync("AdminSummary")
 
 
-    @* VC6 · dokuz durumun dağılımı, sıfırlar dahil *@
-    @await Component.InvokeAsync("AdminStatusDistribution")
+    @* C3 · iki sütunlu yerleşim — mockup'taki 8/4 ızgaranın aynısı (`xl:grid-cols-12`).
+       Sütun seçimi GENİŞLİK İHTİYACINA göre: solda ad kolonu `w-44` taşıyan iki blok,
+       sağda `w-24` ve kısa sayılar. `xl:` altında tek sütuna düşüyor — mockup da öyle yapıyor,
+       çünkü 4/12 ≈ 400 px'e uzun şube adı + çubuk + sayı sığmaz *@
+    <div class="grid grid-cols-1 xl:grid-cols-12 xl:gap-6">
 
+        <div class="xl:col-span-8">
+            @* VC6 · dokuz durumun dağılımı, sıfırlar dahil — panonun en ayrıntılı bloğu *@
+            @await Component.InvokeAsync("AdminStatusDistribution")
 
-    @* VC5 · son 7 gün trafiği, kabul gününe göre *@
-    @await Component.InvokeAsync("AdminWeeklyTraffic")
+            @* VC7 · en yoğun beş şube — şubeye değen kargo (D94) *@
+            @await Component.InvokeAsync("AdminTopBranches")
+        </div>
 
+        <div class="xl:col-span-4">
+            @* VC5 · son 7 gün trafiği, kabul gününe göre. Gün etiketi kısa, dar sütuna uyuyor *@
+            @await Component.InvokeAsync("AdminWeeklyTraffic")
 
-    @* VC7 · en yoğun beş şube — şubeye değen kargo (D94) *@
-    @await Component.InvokeAsync("AdminTopBranches")
-
-    @* VC4 · ikinci view: şube ve personel kadrosu. branchType verilmiyor = bütün tesisler *@
-    @await Component.InvokeAsync("BranchSummary", new { view = "Dashboard" })
+            @* VC4 · ikinci view: şube ve personel kadrosu. branchType verilmiyor = bütün tesisler *@
+            @await Component.InvokeAsync("BranchSummary", new { view = "Dashboard" })
+        </div>
+    </div>
 </div>

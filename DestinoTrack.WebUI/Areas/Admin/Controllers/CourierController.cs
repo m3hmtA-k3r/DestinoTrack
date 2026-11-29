@@ -22,9 +22,12 @@ namespace DestinoTrack.WebUI.Areas.Admin.Controllers
             var isActive = bool.TryParse(HttpContext.Session.GetString(ActiveKey), out var act) ? act : (bool?)null;
             var search = HttpContext.Session.GetString(SearchKey);
 
+            var (kuryeler, filo) = await _employeeService.GetCourierOverviewAsync(branchId, vehicleType, isActive, search, page);
+
             var model = new CourierIndexViewModel
             {
-                Couriers = await _employeeService.GetCourierOverviewAsync(branchId, vehicleType, isActive, search, page),
+                Couriers = kuryeler,
+                Fleet = filo,
                 Branches = await _branchService.GetLookupAsync(),
                 SelectedBranchId = branchId,
                 SelectedVehicleType = vehicleType,

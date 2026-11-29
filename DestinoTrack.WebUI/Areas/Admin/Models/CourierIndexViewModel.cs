@@ -8,6 +8,11 @@ namespace DestinoTrack.WebUI.Areas.Admin.Models
     public class CourierIndexViewModel
     {
         public PagedResult<CourierOverviewDto> Couriers { get; set; } = new();
+
+        // Yan panel: filonun tamamı, süzgeçten BAĞIMSIZ (D129 · D32).
+        // Listeyle aynı servis çağrısından geliyor, ikinci sorgu yok
+        public CourierFleetDto Fleet { get; set; } = new();
+
         public List<BranchLookupDto> Branches { get; set; } = new();
 
         public Guid? SelectedBranchId { get; set; }

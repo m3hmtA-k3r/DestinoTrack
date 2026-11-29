@@ -18,7 +18,9 @@
 <div class="m3-card p-6 mb-8">
     <h2 class="font-headline-sm text-headline-sm text-on-surface mb-4">@L["Summary_BranchesStaff"]</h2>
 
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+    @* C3'ten sonra bu kart panonun DAR sütununda (4/12): dört kolon sığmaz, 2×2 duruyor.
+       `Default` view'ı geniş ekranda dört kart basmaya devam ediyor — iki view, iki yerleşim *@
+    <div class="grid grid-cols-2 gap-4">
         @foreach (var kart in kartlar)
         {
             <div class="flex flex-col gap-1.5 min-w-0">

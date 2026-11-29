@@ -58,7 +58,8 @@ namespace DestinoTrack.Business.Services.Employees
             };
         }
 
-        public async Task<PagedResult<CourierOverviewDto>> GetCourierOverviewAsync(Guid? branchId = null, VehicleType? vehicleType = null,
+        public async Task<(PagedResult<CourierOverviewDto> Couriers, CourierFleetDto Fleet)> GetCourierOverviewAsync(
+                                                                            Guid? branchId = null, VehicleType? vehicleType = null,
                                                                             bool? isActive = null, string? search = null, int page = 1)
         {
             page = page < 1 ? 1 : page;
@@ -75,7 +76,7 @@ namespace DestinoTrack.Business.Services.Employees
             var onDelivery = await _employeeRepository.GetOnDeliveryCountsAsync();
             var deliveredToday = await _employeeRepository.GetDeliveredTodayCountsAsync();
 
-            return new PagedResult<CourierOverviewDto>
+            var liste = new PagedResult<CourierOverviewDto>
             {
                 Items = couriers.Select(e => new CourierOverviewDto
                 {
@@ -96,6 +97,20 @@ namespace DestinoTrack.Business.Services.Employees
                 PageSize = Paging.PageSize,
                 TotalCount = totalCount
             };
+
+            // Yan panel: iki sözlük ZATEN filonun tamamını taşıyor (süzgeç almıyorlar),
+            // bu yüzden toplamlar için YENİ SORGU açılmıyor — sadece toplanıyor.
+            // Sayılar bu yüzden süzgeçten de bağımsız: ekranda bu açıkça yazılı (D129 · D32)
+            var filo = new CourierFleetDto
+            {
+                OnDeliveryTotal = onDelivery.Values.Sum(),
+                DeliveredTodayTotal = deliveredToday.Values.Sum(),
+
+                // Sözlükler yalnız sıfırdan büyük satır taşıyor: anahtar sayısı = sahadaki kurye
+                CouriersOnField = onDelivery.Count
+            };
+
+            return (liste, filo);
         }
 
         public async Task<List<EmployeeJobTypeFilterDto>> GetJobTypeFiltersAsync()

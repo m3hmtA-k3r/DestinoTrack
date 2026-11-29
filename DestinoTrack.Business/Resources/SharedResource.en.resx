@@ -379,6 +379,9 @@
   <data name="SearchPlate" xml:space="preserve"><value>Search by plate</value></data>
   <data name="AssignedCouriers" xml:space="preserve"><value>Assigned couriers</value></data>
   <data name="FleetManagement" xml:space="preserve"><value>Fleet management</value></data>
+  <data name="Summary_FleetOverview" xml:space="preserve"><value>Fleet overview</value></data>
+  <data name="Summary_CouriersOnField" xml:space="preserve"><value>Couriers on field</value></data>
+  <data name="Summary_FleetScopeNote" xml:space="preserve"><value>Whole fleet · not affected by filters</value></data>
   <data name="CourierVehicleRequired" xml:space="preserve"><value>A vehicle must be selected for couriers.</value></data>
   <data name="VehicleBranchMismatch" xml:space="preserve"><value>The selected vehicle does not belong to the employee's branch.</value></data>
   <data name="RegionMaxLength" xml:space="preserve"><value>The delivery area can be at most 100 characters.</value></data>

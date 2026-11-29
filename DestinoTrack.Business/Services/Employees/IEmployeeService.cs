@@ -16,8 +16,11 @@ namespace DestinoTrack.Business.Services.Employees
         // Pasif kuryeyi listelemek anlamsız — DispatchAsync onu zaten reddediyor
         Task<List<EmployeeLookupDto>> GetCourierLookupAsync(Guid branchId);
 
-        // Admin → Kurye & Dağıtım: salt okunur genel bakış, araç sütunuyla 
-        Task<PagedResult<CourierOverviewDto>> GetCourierOverviewAsync(Guid? branchId = null, VehicleType? vehicleType = null,
+        // Admin → Kurye & Dağıtım: salt okunur genel bakış, araç sütunuyla.
+        // Liste SÜZGEÇLİ, filo özeti süzgeçten BAĞIMSIZ (D129 · D32) — ikisi tek çağrıda
+        // dönüyor çünkü özetin üç sayısı listeyi besleyen iki sözlükten toplanıyor
+        Task<(PagedResult<CourierOverviewDto> Couriers, CourierFleetDto Fleet)> GetCourierOverviewAsync(
+                                                                      Guid? branchId = null, VehicleType? vehicleType = null,
                                                                       bool? isActive = null, string? search = null, int page = 1);
 
         Task<UpdateEmployeeDto> GetByIdAsync(Guid id);

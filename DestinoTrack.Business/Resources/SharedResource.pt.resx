@@ -379,6 +379,9 @@
   <data name="SearchPlate" xml:space="preserve"><value>Pesquisar por placa</value></data>
   <data name="AssignedCouriers" xml:space="preserve"><value>Entregadores atribuídos</value></data>
   <data name="FleetManagement" xml:space="preserve"><value>Gestão de frota</value></data>
+  <data name="Summary_FleetOverview" xml:space="preserve"><value>Visão geral da frota</value></data>
+  <data name="Summary_CouriersOnField" xml:space="preserve"><value>Estafetas em campo</value></data>
+  <data name="Summary_FleetScopeNote" xml:space="preserve"><value>Toda a frota · independente dos filtros</value></data>
   <data name="CourierVehicleRequired" xml:space="preserve"><value>Um veículo deve ser selecionado para entregadores.</value></data>
   <data name="VehicleBranchMismatch" xml:space="preserve"><value>O veículo selecionado não pertence à filial do funcionário.</value></data>
   <data name="RegionMaxLength" xml:space="preserve"><value>A área de entrega pode ter no máximo 100 caracteres.</value></data>

@@ -379,6 +379,9 @@
   <data name="SearchPlate" xml:space="preserve"><value>Plakada ara</value></data>
   <data name="AssignedCouriers" xml:space="preserve"><value>Bağlı kurye</value></data>
   <data name="FleetManagement" xml:space="preserve"><value>Filo Yönetimi</value></data>
+  <data name="Summary_FleetOverview" xml:space="preserve"><value>Filo Özeti</value></data>
+  <data name="Summary_CouriersOnField" xml:space="preserve"><value>Sahadaki Kurye</value></data>
+  <data name="Summary_FleetScopeNote" xml:space="preserve"><value>Filonun tamamı · süzgeçten bağımsız</value></data>
   <data name="CourierVehicleRequired" xml:space="preserve"><value>Kurye için araç seçilmelidir.</value></data>
   <data name="VehicleBranchMismatch" xml:space="preserve"><value>Seçilen araç personelin şubesine ait değil.</value></data>
   <data name="RegionMaxLength" xml:space="preserve"><value>Dağıtım bölgesi en fazla 100 karakter olabilir.</value></data>
