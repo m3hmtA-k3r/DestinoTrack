@@ -235,8 +235,8 @@
     @apply flex flex-col items-center justify-center gap-3 py-16 text-center;
   }
 
-  /*Genişlik value/max ÖZNİTELİKLERİNDEN gelir:
-     projede hiç inline style yok, bu kural korunuyor */*/
+  /* Genişlik value/max ÖZNİTELİKLERİNDEN gelir:
+     projede hiç inline style yok, bu kural korunuyor */
   .bar {
     @apply w-full h-2 rounded-full overflow-hidden;
     appearance: none;
@@ -258,6 +258,42 @@
       background-color: var(--color-primary-container);
       border-radius: 9999px;
     }
+
+  /* DİKEY çubuk grafiği (VC5 · C4). Tasarımın kendi kalıbı: sütun, üstünde değer,
+     altında gün adı. Grafik kütüphanesi YOK (D92 · D130) — mockup'ın üç sayfasında da
+     tek script Tailwind'di, çubuklar düz <div> yüksekliğiyle çizilmişti.
+
+     Yükseklik SINIFTAN gelir, iki şey yasak olduğu için:
+       · inline style  → projede hiç yok, bu kural korunuyor
+       · Tailwind'in keyfi değeri (h-[57px]) → sınıflar DERLEME ANINDA taranır,
+         çalışma anında üretilen sınıf CSS'e girmez
+     Yirmi kova × 8 px = en çok 160 px. Kovalama yalnız ÇUBUĞU etkiler:
+     sayının kendisi çubuğun üstünde METİN olarak basılıyor, yani ölçüm kaybı yok */
+  .col-bar {
+    @apply w-full max-w-[44px] rounded-t-lg bg-primary-container;
+  }
+
+  .col-h-0  { height: 2px; }
+  .col-h-1  { height: 8px; }
+  .col-h-2  { height: 16px; }
+  .col-h-3  { height: 24px; }
+  .col-h-4  { height: 32px; }
+  .col-h-5  { height: 40px; }
+  .col-h-6  { height: 48px; }
+  .col-h-7  { height: 56px; }
+  .col-h-8  { height: 64px; }
+  .col-h-9  { height: 72px; }
+  .col-h-10 { height: 80px; }
+  .col-h-11 { height: 88px; }
+  .col-h-12 { height: 96px; }
+  .col-h-13 { height: 104px; }
+  .col-h-14 { height: 112px; }
+  .col-h-15 { height: 120px; }
+  .col-h-16 { height: 128px; }
+  .col-h-17 { height: 136px; }
+  .col-h-18 { height: 144px; }
+  .col-h-19 { height: 152px; }
+  .col-h-20 { height: 160px; }
 }
 
 /* Tasarımdaki gizli kaydırma çubuğu */

@@ -1,9 +1,22 @@
 ﻿@model WeeklyTrafficDto
 
 @* VC5 · Admin panosu — son 7 gün trafiği, kabul gününe (`ShipmentDate`) göre.
-   Çubuğun `max`'ı EN YOĞUN gün — VC6'dan bilerek farklı: oradaki soru "toplamın payı",
+   Çubuğun ölçeği EN YOĞUN gün — VC6'dan bilerek farklı: oradaki soru "toplamın payı",
    buradaki "hangi gün daha yoğun". Yüzde yazılmıyor, iki ölçek karışmıyor.
-   Gün adı için resx anahtarı yok: `ddd` biçimi kültürden geliyor. *@
+   Gün adı için resx anahtarı yok: `ddd` biçimi kültürden geliyor.
+
+   C4 (29.11): yatay satırlardan tasarımın kendi kalıbına geçti — DİKEY sütunlar,
+   değer üstte, gün adı altta, en yoğun gün vurgulu. Grafik kütüphanesi YOK (D130):
+   mockup'ın üç sayfasında da tek script Tailwind'di ve çubuklar düz `<div>`
+   yüksekliğiyle çizilmişti. Yükseklik `col-h-*` SINIFINDAN geliyor — inline style
+   projede hiç yok, Tailwind'in keyfi değeri de çalışma anında üretilemez. *@
+@{
+    // Yirmi kova. Sayı sıfırdan büyükse çubuk EN AZ bir kova: "az" ile "yok" aynı
+    // görünmesin. Sıfır yalnız gerçekten sıfırken sıfır — betik bu kuralı ölçüyor
+    int Kova(int sayi) => sayi == 0
+        ? 0
+        : Math.Max(1, (int)Math.Round(sayi * 20.0 / Model.Max));
+}
 
 <div class="m3-card p-6 mb-8">
     <h2 class="font-headline-sm text-headline-sm text-on-surface mb-4">@L["Summary_WeeklyTraffic"]</h2>
@@ -14,15 +27,40 @@
     }
     else
     {
-        <div class="flex flex-col gap-3">
-            @foreach (var gun in Model.Rows)
-            {
-                <div class="flex items-center gap-3">
-                    <span class="w-24 shrink-0 font-body-sm text-body-sm text-on-surface">@gun.Date.ToString("ddd dd.MM")</span>
-                    <progress class="bar" value="@gun.Count" max="@Model.Max"></progress>
-                    <span class="w-10 shrink-0 text-right font-label-md text-label-md text-on-surface">@gun.Count.ToString("N0")</span>
-                </div>
-            }
+        @* Zemin çizgileri: tasarımdaki ızgara. Süs değil, yüksekliği okutuyor *@
+        <div class="relative">
+            <div class="absolute inset-0 flex flex-col justify-between pointer-events-none opacity-40" aria-hidden="true">
+                <div class="w-full h-px bg-surface-container-high"></div>
+                <div class="w-full h-px bg-surface-container-high"></div>
+                <div class="w-full h-px bg-surface-container-high"></div>
+                <div class="w-full h-px bg-surface-container-high"></div>
+            </div>
+
+            <div class="relative grid grid-cols-7 gap-2 sm:gap-3 items-end">
+                @foreach (var gun in Model.Rows)
+                {
+                    var enYogun = gun.Count == Model.Max;
+
+                    <div class="flex flex-col items-center gap-2 min-w-0">
+                        @* Sayı HER ZAMAN metin olarak basılıyor: çubuk kovalanmış olsa da
+                           gerçek değer okunabilir kalıyor — tasarım da böyle yapıyor *@
+                        <span class="font-label-md text-label-md @(enYogun ? "text-primary" : "text-on-surface-variant")">
+                            @gun.Count.ToString("N0")
+                        </span>
+
+                        <div class="w-full flex items-end justify-center">
+                            <div class="col-bar col-h-@Kova(gun.Count) @(enYogun ? "" : "opacity-60")"></div>
+                        </div>
+
+                        <span class="font-label-md text-label-md truncate @(enYogun ? "text-primary" : "text-on-surface")">
+                            @gun.Date.ToString("ddd")
+                        </span>
+                        <span class="font-label-md text-label-md text-on-surface-variant truncate">
+                            @gun.Date.ToString("dd.MM")
+                        </span>
+                    </div>
+                }
+            </div>
         </div>
     }
 </div>
