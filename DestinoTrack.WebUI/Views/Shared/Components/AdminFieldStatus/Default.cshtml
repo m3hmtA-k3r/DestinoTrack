@@ -1,0 +1,16 @@
+@model int
+
+@* VC17 · Admin başlığı — sahadaki kurye sayısı (C5b).
+   Tasarımda iki "canlı" pill var; bizde TEK rozet: ikincisi ("dağıtımdaki kargo")
+   panodaki "Dağıtıma Çıktı" durum sayısıyla ayrışabilirdi (bu kaynak kuryeye
+   atanmamış kargoyu saymaz), aynı sayfada iki farklı "dağıtımda" okunmasın.
+
+   Nokta YANIP SÖNMÜYOR: otomatik yenileme yok, sayı sayfa yüklendiği anın değeri.
+   Tasarımda `animate-pulse` var ama yapmadığımız şeyi ima etmiyoruz — ipucu metni
+   de bunu açıkça söylüyor. Sıfır da bilgidir: rozet gizlenmiyor *@
+
+<div class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full bg-secondary-container text-on-secondary-fixed"
+     title="@L["Summary_AsOfPageLoad"]">
+    <span class="w-2 h-2 rounded-full bg-secondary shrink-0" aria-hidden="true"></span>
+    <span class="font-label-md text-label-md">@Model.ToString("N0") @L["Summary_CouriersOnField"]</span>
+</div>

@@ -170,6 +170,10 @@
                     }
                 </div>
 
+                @* VC17 · saha rozeti (C5b): sahadaki kurye sayısı. Tasarımın başlığındaki
+                   canlı pill'lerin karşılığı — tek rozet, yanıp sönmeyen nokta *@
+                @await Component.InvokeAsync("AdminFieldStatus")
+
                 <!-- Bildirimler: henüz sistem yok ) -->
                 <button type="button" disabled class="relative p-2.5 rounded-xl bg-surface-container-lowest text-on-surface shadow-[0_1px_8px_rgba(0,0,0,0.04)] disabled:opacity-40 disabled:cursor-not-allowed" aria-label="@L["Notifications"]" title="@L["ComingSoon"]">
                     <span class="material-symbols-outlined text-[22px]">notifications</span>

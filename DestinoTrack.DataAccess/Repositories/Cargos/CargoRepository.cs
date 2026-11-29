@@ -258,6 +258,31 @@ namespace DestinoTrack.DataAccess.Repositories.Cargos
             return liste.Select(x => (x.Id, x.Ad, x.Teslim, x.Basarisiz)).ToList();
         }
 
+        public async Task<List<(string CurrencyCode, int CargoCount, int PaidCount, decimal Total, decimal Paid)>> PaymentSummaryScopedAsync(
+                                   Guid? branchId, Guid? countryId, Guid? customerId, Guid? userId,
+                                   Guid? courierEmployeeId, bool unrestricted)
+        {
+            // Tek GROUP BY: döviz başına dört sayı. Koşullu toplam SQL'de `CASE WHEN`'e
+            // çevriliyor, ikinci sorgu açılmıyor.
+            // Ödenen tutar `IsPaid` bayrağından — `Payments` tablosu duruyor ama onu yazan
+            // kod YOK (gerçek veride 0 kayıt), oradan okumak herkese sıfır gösterirdi
+            var liste = await Scoped(branchId, countryId, customerId, userId, courierEmployeeId, unrestricted)
+                .GroupBy(c => c.CurrencyCode)
+                .Select(g => new
+                {
+                    Doviz = g.Key,
+                    Adet = g.Count(),
+                    OdenenAdet = g.Count(c => c.IsPaid),
+                    Toplam = g.Sum(c => c.Price),
+                    Odenen = g.Sum(c => c.IsPaid ? c.Price : 0m)
+                })
+                // Sıra BELİRLİ olmak zorunda: yoksa iki dövizin sırası sorgudan sorguya değişir
+                .OrderByDescending(x => x.Toplam).ThenBy(x => x.Doviz)
+                .ToListAsync();
+
+            return liste.Select(x => (x.Doviz, x.Adet, x.OdenenAdet, x.Toplam, x.Odenen)).ToList();
+        }
+
         public async Task<(int Delivered, int OnTime, double? AverageMinutes, int Returned)> GetDeliveryQualityScopedAsync(
                                    Guid? branchId, Guid? countryId, Guid? customerId, Guid? userId,
                                    Guid? courierEmployeeId, bool unrestricted)

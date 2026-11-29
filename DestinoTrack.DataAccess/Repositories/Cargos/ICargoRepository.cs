@@ -76,6 +76,14 @@ namespace DestinoTrack.DataAccess.Repositories.Cargos
                                    Guid? branchId, Guid? countryId, Guid? customerId, Guid? userId,
                                    Guid? courierEmployeeId, bool unrestricted, int take);
 
+        // Müşteri panosu · ödeme özeti (C5c). DÖVİZ BAŞINA bir satır: veritabanında iki döviz
+        // var (TRY · BRL) ve farklı para birimlerini toplamak anlamsız bir sayı üretir.
+        // Ödenen tutar `Cargo.IsPaid` bayrağından: `Payments` tablosunu yazan kod yok
+        Task<List<(string CurrencyCode, int CargoCount, int PaidCount, decimal Total, decimal Paid)>> PaymentSummaryScopedAsync(
+                                   Guid? branchId, Guid? countryId, Guid? customerId, Guid? userId,
+                                   Guid? courierEmployeeId, bool unrestricted);
+
+
         // Rapor · teslimat KALİTESİ: kaç teslim · kaçı zamanında · ortalama kaç dakikada · kaç iade.
         // Dördü tek metotta çünkü dördü tek soruyu yanıtlıyor ve aynı kapsamdan geçiyor;
         // iade sayısı ayrı metotta durursa aynı kapsam iki yerde kurulur (D47–D50)

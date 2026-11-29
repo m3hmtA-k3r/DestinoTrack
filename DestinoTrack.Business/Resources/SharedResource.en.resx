@@ -381,6 +381,12 @@
   <data name="FleetManagement" xml:space="preserve"><value>Fleet management</value></data>
   <data name="Summary_FleetOverview" xml:space="preserve"><value>Fleet overview</value></data>
   <data name="Summary_CouriersOnField" xml:space="preserve"><value>Couriers on field</value></data>
+  <data name="Summary_AsOfPageLoad" xml:space="preserve"><value>Value at page load · does not refresh automatically</value></data>
+  <data name="Summary_PaymentOverview" xml:space="preserve"><value>Payment overview</value></data>
+  <data name="Summary_TotalAmount" xml:space="preserve"><value>Total amount</value></data>
+  <data name="Summary_PaidAmount" xml:space="preserve"><value>Paid</value></data>
+  <data name="Summary_OutstandingAmount" xml:space="preserve"><value>Outstanding</value></data>
+  <data name="Summary_PaidCargoBasis" xml:space="preserve"><value>cargo paid</value></data>
   <data name="Summary_FleetScopeNote" xml:space="preserve"><value>Whole fleet · not affected by filters</value></data>
   <data name="CourierVehicleRequired" xml:space="preserve"><value>A vehicle must be selected for couriers.</value></data>
   <data name="VehicleBranchMismatch" xml:space="preserve"><value>The selected vehicle does not belong to the employee's branch.</value></data>
@@ -809,7 +815,10 @@
   <data name="Settings_ComingSoonSection" xml:space="preserve"><value>Not available yet</value></data>
   <data name="Settings_NotificationTemplates" xml:space="preserve"><value>Notification and SMS templates</value></data>
   <data name="Settings_ApiIntegrations" xml:space="preserve"><value>Marketplace API integrations</value></data>
-  <data name="Settings_ComingSoonNote" xml:space="preserve"><value>These modules have no data model yet. They appear in the design but are out of scope; they are marked here explicitly so nothing looks functional when it is not.</value></data>
+  <data name="Settings_EmbeddedMap" xml:space="preserve"><value>Embedded map</value></data>
+  <data name="Settings_LiveTracking" xml:space="preserve"><value>Live location tracking</value></data>
+  <data name="Settings_RouteOptimization" xml:space="preserve"><value>Route optimisation</value></data>
+  <data name="Settings_ComingSoonNote" xml:space="preserve"><value>These modules appear in the design but are out of scope; they are marked here explicitly so nothing looks functional when it is not. Reasons, one by one: branches carry no coordinate fields, so neither a map nor route optimisation is possible · no location feed arrives from vehicles or couriers, so live tracking is not possible · no external service is connected, so notification templates and marketplace integration are not possible.</value></data>
   <data name="Menu_UserSettings" xml:space="preserve">
     <value>Users &amp; access</value>
   </data>

@@ -42,10 +42,16 @@
         (L["Cities"].Value, "City", "location_city")
     };
 
+    // C5e · Faz D'nin gerçekleşmeyen maddeleri de buraya alındı: tasarımda var, bizde
+    // verisi yok. Gizlemek yerine açıkça işaretleniyor ve gerekçeleri kartın altındaki
+    // notta tek tek yazılı (D96 · D131 — harita gömülmüyor, koordinat alanı yok)
     var henuzYok = new (string Baslik, string Ikon)[]
     {
         (L["Settings_NotificationTemplates"].Value, "sms"),
-        (L["Settings_ApiIntegrations"].Value, "api")
+        (L["Settings_ApiIntegrations"].Value, "api"),
+        (L["Settings_EmbeddedMap"].Value, "map"),
+        (L["Settings_LiveTracking"].Value, "my_location"),
+        (L["Settings_RouteOptimization"].Value, "alt_route")
     };
 
     var kartBasligi = "font-headline-sm text-headline-sm text-on-surface mb-4";

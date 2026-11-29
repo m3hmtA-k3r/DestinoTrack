@@ -259,6 +259,25 @@
       border-radius: 9999px;
     }
 
+  /* Durum dağılımı çubuklarının renk aileleri (C5a). Üç ANLAM GRUBU:
+     bitti · sorunlu · yolda — dokuz ayrı renk değil, çünkü dokuz dilimli palet okunmaz
+     ve çip dili de zaten üç grup kullanıyor. Eşleme `CargoStatusStyle.BarClass()`'tan
+     geliyor ve o da `ChipClass()`'ın switch'ini yeniden kullanıyor: aynı durum
+     çipte ve çubukta AYNI aileyi alır, ayrışamaz.
+
+     Çip arka planları soluk ton kullanıyor (koyu yazı üstünde okunsun diye);
+     çubuk dolgusu ise soluk zeminin (surface-container-high) ÜSTÜNE biniyor,
+     o yüzden ailenin KOYU kardeşi seçildi. `.bar`'dan SONRA geliyor: aynı
+     özgüllükte kaynak sırası kazanır */
+  .bar-active::-webkit-progress-value { background-color: var(--color-primary-container); }
+  .bar-active::-moz-progress-bar      { background-color: var(--color-primary-container); }
+
+  .bar-info::-webkit-progress-value   { background-color: var(--color-tertiary); }
+  .bar-info::-moz-progress-bar        { background-color: var(--color-tertiary); }
+
+  .bar-error::-webkit-progress-value  { background-color: var(--color-error); }
+  .bar-error::-moz-progress-bar       { background-color: var(--color-error); }
+
   /* DİKEY çubuk grafiği (VC5 · C4). Tasarımın kendi kalıbı: sütun, üstünde değer,
      altında gün adı. Grafik kütüphanesi YOK (D92 · D130) — mockup'ın üç sayfasında da
      tek script Tailwind'di, çubuklar düz <div> yüksekliğiyle çizilmişti.

@@ -19,5 +19,9 @@
 
     @await Component.InvokeAsync("CustomerTimeline")
 
+    @* VC18 · ödeme özeti (C5c): döviz başına toplam · ödenen · bekleyen.
+       Kargosu olmayan müşteride sessiz kalıyor *@
+    @await Component.InvokeAsync("CustomerPaymentSummary")
+
 
 </div>

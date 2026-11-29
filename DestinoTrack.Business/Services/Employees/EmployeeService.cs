@@ -113,6 +113,15 @@ namespace DestinoTrack.Business.Services.Employees
             return (liste, filo);
         }
 
+        public async Task<int> GetCouriersOnFieldAsync()
+        {
+            // Sözlük yalnız sıfırdan büyük satır taşıyor: anahtar sayısı = üzerinde
+            // kargo olan kurye. Filo paneliyle (D129) AYNI kaynak, ayrışamazlar
+            var onDelivery = await _employeeRepository.GetOnDeliveryCountsAsync();
+
+            return onDelivery.Count;
+        }
+
         public async Task<List<EmployeeJobTypeFilterDto>> GetJobTypeFiltersAsync()
         {
             var counts = await _employeeRepository.GetCountsByJobTypeAsync();

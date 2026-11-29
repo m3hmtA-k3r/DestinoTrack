@@ -764,6 +764,35 @@ namespace DestinoTrack.Business.Services.Cargos
             };
         }
 
+        public async Task<PaymentSummaryDto?> GetPaymentSummaryAsync()
+        {
+            var scope = await GetScopeAsync();
+
+            // Kapsam kuralı VC11 ile AYNI (D84): "benim ödemelerim" sorusunu yalnız müşteri
+            // kapsamı yanıtlayabilir. Şube ya da ülke kapsamıyla gelene o toplamı basmak
+            // yanlış sayı olurdu — bileşen null'da sessiz kalıyor
+            if (scope.CustomerId is null && scope.UserId is null)
+            {
+                return null;
+            }
+
+            var satirlar = await _cargoRepository.PaymentSummaryScopedAsync(
+                scope.BranchId, scope.CountryId, scope.CustomerId, scope.UserId, scope.CourierEmployeeId,
+                scope.IsUnrestricted);
+
+            return new PaymentSummaryDto
+            {
+                Rows = satirlar.Select(x => new PaymentSummaryRowDto
+                {
+                    CurrencyCode = x.CurrencyCode,
+                    CargoCount = x.CargoCount,
+                    PaidCount = x.PaidCount,
+                    Total = x.Total,
+                    Paid = x.Paid
+                }).ToList()
+            };
+        }
+
         public async Task<CustomerSummaryDto?> GetCustomerSummaryAsync()
         {
             var scope = await GetScopeAsync();

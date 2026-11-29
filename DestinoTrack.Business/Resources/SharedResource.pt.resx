@@ -381,6 +381,12 @@
   <data name="FleetManagement" xml:space="preserve"><value>Gestão de frota</value></data>
   <data name="Summary_FleetOverview" xml:space="preserve"><value>Visão geral da frota</value></data>
   <data name="Summary_CouriersOnField" xml:space="preserve"><value>Estafetas em campo</value></data>
+  <data name="Summary_AsOfPageLoad" xml:space="preserve"><value>Valor no carregamento da página · não atualiza automaticamente</value></data>
+  <data name="Summary_PaymentOverview" xml:space="preserve"><value>Resumo de pagamentos</value></data>
+  <data name="Summary_TotalAmount" xml:space="preserve"><value>Valor total</value></data>
+  <data name="Summary_PaidAmount" xml:space="preserve"><value>Pago</value></data>
+  <data name="Summary_OutstandingAmount" xml:space="preserve"><value>Em aberto</value></data>
+  <data name="Summary_PaidCargoBasis" xml:space="preserve"><value>cargas pagas</value></data>
   <data name="Summary_FleetScopeNote" xml:space="preserve"><value>Toda a frota · independente dos filtros</value></data>
   <data name="CourierVehicleRequired" xml:space="preserve"><value>Um veículo deve ser selecionado para entregadores.</value></data>
   <data name="VehicleBranchMismatch" xml:space="preserve"><value>O veículo selecionado não pertence à filial do funcionário.</value></data>
@@ -809,7 +815,10 @@
   <data name="Settings_ComingSoonSection" xml:space="preserve"><value>Ainda não disponível</value></data>
   <data name="Settings_NotificationTemplates" xml:space="preserve"><value>Modelos de notificação e SMS</value></data>
   <data name="Settings_ApiIntegrations" xml:space="preserve"><value>Integrações de API de marketplace</value></data>
-  <data name="Settings_ComingSoonNote" xml:space="preserve"><value>Estes módulos ainda não têm modelo de dados. Constam do design mas estão fora de âmbito; estão aqui marcados de forma explícita para que nada pareça funcional sem o ser.</value></data>
+  <data name="Settings_EmbeddedMap" xml:space="preserve"><value>Mapa incorporado</value></data>
+  <data name="Settings_LiveTracking" xml:space="preserve"><value>Rastreamento ao vivo</value></data>
+  <data name="Settings_RouteOptimization" xml:space="preserve"><value>Otimização de rotas</value></data>
+  <data name="Settings_ComingSoonNote" xml:space="preserve"><value>Estes módulos constam do design mas estão fora de âmbito; estão aqui marcados de forma explícita para que nada pareça funcional sem o ser. Motivos, um a um: as filiais não têm campos de coordenadas, logo não há mapa nem otimização de rotas · não chega qualquer sinal de localização de veículos ou estafetas, logo não há rastreamento ao vivo · não há serviço externo ligado, logo não há modelos de notificação nem integração com marketplaces.</value></data>
   <data name="Menu_UserSettings" xml:space="preserve">
     <value>Usuários e acesso</value>
   </data>

@@ -15,7 +15,9 @@
             {
                 <div class="flex items-center gap-3">
                     <span class="w-44 shrink-0 font-body-sm text-body-sm text-on-surface truncate">@L["CargoStatus_" + satir.Status]</span>
-                    <progress class="bar" value="@satir.Count" max="@Model.Total"></progress>
+                    @* C5a · çubuğun rengi durumun ÇİP ailesinden (`BarClass()` → `ChipClass()`).
+                       Aynı durum çipte ve çubukta aynı renk; renk yargı değil ANLAM GRUBU *@
+                    <progress class="@satir.Status.BarClass()" value="@satir.Count" max="@Model.Total"></progress>
                     <span class="w-10 shrink-0 text-right font-label-md text-label-md text-on-surface">@satir.Count.ToString("N0")</span>
                     <span class="w-12 shrink-0 text-right font-body-sm text-body-sm text-on-surface-variant">@satir.Share.ToString("P0")</span>
                 </div>

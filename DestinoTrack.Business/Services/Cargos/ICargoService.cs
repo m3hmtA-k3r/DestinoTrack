@@ -53,6 +53,12 @@ namespace DestinoTrack.Business.Services.Cargos
         Task<List<RecentMovementDto>> GetRecentMovementsAsync(int count = 8);
 
         Task<CustomerSummaryDto?> GetCustomerSummaryAsync();
+
+        // Müşteri panosu · ödeme özeti (C5c). Kapsam kuralı VC11 ile aynı: bu soruyu
+        // yalnız müşteri kapsamı yanıtlayabilir, şube/ülke kapsamına `null` döner.
+        // Faz D'nin "cari hesap" maddesi bununla karşılandı — gerçek cari hesap
+        // tahsilat defteri ister ve o defter projede YOK (`Payments` yazılmıyor)
+        Task<PaymentSummaryDto?> GetPaymentSummaryAsync();
         Task<CustomerTimelineDto?> GetCustomerTimelineAsync();
 
         // Admin panosu: kısıtsız kapsam dışına null

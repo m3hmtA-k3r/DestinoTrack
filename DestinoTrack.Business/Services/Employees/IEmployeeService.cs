@@ -23,6 +23,15 @@ namespace DestinoTrack.Business.Services.Employees
                                                                       Guid? branchId = null, VehicleType? vehicleType = null,
                                                                       bool? isActive = null, string? search = null, int page = 1);
 
+
+        // Admin başlığındaki saha rozeti (C5b · VC17). TEK sorgu: kurye başına
+        // "üzerindeki kargo" sözlüğü — filo panelinin (D129) de kullandığı aynı kaynak,
+        // yani iki yer aynı sayıyı veriyor, ayrışamaz.
+        // ⚠️ Panodaki "Dağıtıma Çıktı" durum sayısıyla AYNI ŞEY DEĞİL: bu sözlük
+        // `CourierId != null` süzüyor, yani kuryeye atanmamış kargoyu saymaz.
+        // Bu yüzden rozet "sahadaki KURYE" diyor, "dağıtımdaki kargo" demiyor
+        Task<int> GetCouriersOnFieldAsync();
+
         Task<UpdateEmployeeDto> GetByIdAsync(Guid id);
 
         // Hesap da açılıyorsa Identity hataları (aynı e-posta, şifre kuralı) forma dönmek üzere döner

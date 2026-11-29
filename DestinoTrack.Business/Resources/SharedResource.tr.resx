@@ -381,6 +381,12 @@
   <data name="FleetManagement" xml:space="preserve"><value>Filo Yönetimi</value></data>
   <data name="Summary_FleetOverview" xml:space="preserve"><value>Filo Özeti</value></data>
   <data name="Summary_CouriersOnField" xml:space="preserve"><value>Sahadaki Kurye</value></data>
+  <data name="Summary_AsOfPageLoad" xml:space="preserve"><value>Sayfa yüklendiği andaki değer · otomatik yenilenmez</value></data>
+  <data name="Summary_PaymentOverview" xml:space="preserve"><value>Ödeme Özeti</value></data>
+  <data name="Summary_TotalAmount" xml:space="preserve"><value>Toplam Tutar</value></data>
+  <data name="Summary_PaidAmount" xml:space="preserve"><value>Ödenen</value></data>
+  <data name="Summary_OutstandingAmount" xml:space="preserve"><value>Bekleyen</value></data>
+  <data name="Summary_PaidCargoBasis" xml:space="preserve"><value>kargo ödendi</value></data>
   <data name="Summary_FleetScopeNote" xml:space="preserve"><value>Filonun tamamı · süzgeçten bağımsız</value></data>
   <data name="CourierVehicleRequired" xml:space="preserve"><value>Kurye için araç seçilmelidir.</value></data>
   <data name="VehicleBranchMismatch" xml:space="preserve"><value>Seçilen araç personelin şubesine ait değil.</value></data>
@@ -809,7 +815,10 @@
   <data name="Settings_ComingSoonSection" xml:space="preserve"><value>Henüz yok</value></data>
   <data name="Settings_NotificationTemplates" xml:space="preserve"><value>Bildirim ve SMS şablonları</value></data>
   <data name="Settings_ApiIntegrations" xml:space="preserve"><value>Pazaryeri API entegrasyonları</value></data>
-  <data name="Settings_ComingSoonNote" xml:space="preserve"><value>Bu modüllerin veri modeli henüz yok. Tasarımda yer alıyorlar ama kapsam dışında; çalışmıyor görüntüsü vermemek için burada açıkça işaretlendiler.</value></data>
+  <data name="Settings_EmbeddedMap" xml:space="preserve"><value>Gömülü Harita</value></data>
+  <data name="Settings_LiveTracking" xml:space="preserve"><value>Canlı Konum Takibi</value></data>
+  <data name="Settings_RouteOptimization" xml:space="preserve"><value>Rota Optimizasyonu</value></data>
+  <data name="Settings_ComingSoonNote" xml:space="preserve"><value>Bu modüller tasarımda yer alıyor ama kapsam dışında; çalışmıyor görüntüsü vermemek için burada açıkça işaretlendiler. Gerekçeler ayrı ayrı: harita ve rota optimizasyonu için şubelerde koordinat alanı yok · canlı konum takibi için araç ya da kuryeden konum akışı yok · bildirim şablonları ve pazaryeri entegrasyonu için dış servis bağlantısı yok.</value></data>
   <data name="Menu_UserSettings" xml:space="preserve">
     <value>Kullanıcı ve Yetki</value>
   </data>

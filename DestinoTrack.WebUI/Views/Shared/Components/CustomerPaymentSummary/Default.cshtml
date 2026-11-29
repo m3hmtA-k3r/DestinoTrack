@@ -1,0 +1,56 @@
+@model PaymentSummaryDto
+
+@* VC18 · Müşteri panosu — ödeme özeti (C5c · Faz D'nin "cari hesap" maddesi).
+
+   Ekran "Cari Hesap" DEMİYOR, "Ödeme Özeti" diyor: gerçek cari hesap bir tahsilat
+   defteri ister (ödeme kaydı · ekstre · vade) ve o defter projede YOK — `Payments`
+   tablosu duruyor ama onu yazan tek satır kod yok. Ödeme gerçeği `Cargo.IsPaid`
+   bayrağında, özet de oradan türüyor. Olmayan defteri ima etmiyoruz.
+
+   DÖVİZ BAŞINA bir satır: veritabanında iki döviz var (TRY · BRL) ve farklı para
+   birimlerini toplamak anlamsız bir sayı üretir. Tutar biçimi kültürden, döviz kodu
+   sayının yanında yazılı — hangi paradan konuşulduğu okunabilir kalsın.
+
+   Hiç kargosu olmayan müşteride bileşen sessiz (satır yok → `Content(string.Empty)`) *@
+
+<div class="m3-card p-6 mb-8">
+    <div class="flex items-center gap-2 mb-4">
+        <span class="material-symbols-outlined text-[22px] text-primary">receipt_long</span>
+        <h2 class="font-headline-sm text-headline-sm text-on-surface">@L["Summary_PaymentOverview"]</h2>
+    </div>
+
+    <div class="flex flex-col divide-y divide-outline-variant">
+        @foreach (var satir in Model.Rows)
+        {
+            <div class="py-4 first:pt-0 last:pb-0">
+                <div class="flex items-center justify-between gap-3 mb-3">
+                    <span class="chip-neutral">@satir.CurrencyCode</span>
+                    <span class="font-body-sm text-body-sm text-on-surface-variant">
+                        @satir.PaidCount.ToString("N0") / @satir.CargoCount.ToString("N0") · @L["Summary_PaidCargoBasis"]
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="flex flex-col gap-1.5 min-w-0">
+                        <span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider truncate">@L["Summary_TotalAmount"]</span>
+                        <span class="font-headline-sm text-headline-sm text-on-surface leading-none">@satir.Total.ToString("N2") @satir.CurrencyCode</span>
+                    </div>
+
+                    <div class="flex flex-col gap-1.5 min-w-0">
+                        <span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider truncate">@L["Summary_PaidAmount"]</span>
+                        <span class="font-headline-sm text-headline-sm text-on-surface leading-none">@satir.Paid.ToString("N2") @satir.CurrencyCode</span>
+                    </div>
+
+                    @* Bekleyen tutar sıfırdan büyükse vurgulanıyor: borç bir işaret,
+                       sıfır borç ise süs olmasın diye nötr kalıyor *@
+                    <div class="flex flex-col gap-1.5 min-w-0">
+                        <span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider truncate">@L["Summary_OutstandingAmount"]</span>
+                        <span class="font-headline-sm text-headline-sm leading-none @(satir.Outstanding > 0 ? "text-error" : "text-on-surface")">
+                            @satir.Outstanding.ToString("N2") @satir.CurrencyCode
+                        </span>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
