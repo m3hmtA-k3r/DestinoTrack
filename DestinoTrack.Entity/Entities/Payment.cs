@@ -6,9 +6,19 @@ namespace DestinoTrack.Entity.Entities
     public class Payment : BaseEntity
     {
         public decimal Amount { get; set; }
+
+        // Tutarın para birimi — tahsilat anında kargodan kopyalanır (K1).
+        // Tutar tek başına anlamsız: veritabanında iki döviz var (TRY · BRL)
+        public string CurrencyCode { get; set; }
+
         public DateTime PaymentDate { get; set; }
-        public PaymentMethod PaymentMethod { get; set; }
-        public string ReferenceNo { get; set; }
+
+        // BİLİNMİYORSA NULL. Ne gişe formu ne teslim formu ödeme yöntemi soruyor;
+        // "Nakit" yazmak uydurma olurdu. Form sorduğunda dolar
+        public PaymentMethod? PaymentMethod { get; set; }
+
+        // Dış ödeme sağlayıcısı (PSP) yok, bu yüzden referans da çoğu zaman yok
+        public string? ReferenceNo { get; set; }
 
         // Foreign Keys
         public Guid CargoId { get; set; }

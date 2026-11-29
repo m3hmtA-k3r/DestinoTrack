@@ -30,6 +30,13 @@ namespace DestinoTrack.DTO.DTOs.CargoDtos
         public decimal Price { get; set; }
         public string CurrencyCode { get; set; }
         public bool IsPaid { get; set; }
+
+        // TAHSİLAT KAYDI (C5 · TALP-120). `IsPaid` "ödendi mi"yi söyler; bunlar
+        // "kim tahsil etti, ne zaman"ı söyler. Kayıt yoksa üçü de null:
+        // 29.11'den önce ödenmiş kargolarda tahsilat satırı yok ve uydurulmuyor
+        public DateTime? CollectedAt { get; set; }
+        public string? CollectedByCourierName { get; set; }
+        public string? CollectedByBranchName { get; set; }
         public PaymentType PaymentType { get; set; }
         public DateTime ShipmentDate { get; set; }
         public DateTime EstimatedArrivalDate { get; set; }

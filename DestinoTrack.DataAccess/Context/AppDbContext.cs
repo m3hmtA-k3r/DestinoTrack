@@ -323,6 +323,20 @@ namespace DestinoTrack.DataAccess.Context
                 .Property(p => p.Amount)
                 .HasPrecision(18, 2);
 
+            // ⚠️ `ReferenceNo`'nun uzunluğu AŞAĞIDA zaten yapılandırılmış (100) — burada
+            // ikinci kez yazılsa sonraki kazanır ve bu satır sessizce ölü kod olurdu
+            builder.Entity<Payment>()
+                .Property(p => p.CurrencyCode).HasMaxLength(3);
+
+            // TAHSİLAT İKİ KEZ YAZILAMAZ (K4 · idempotency). Kurye "Teslim Et"i iki kez
+            // gönderirse ya da istek yenilenirse ikinci kayıt veritabanında reddedilir.
+            // Servis de önce kontrol eder; indeks arkada son kapı olarak duruyor —
+            // tekillik hem veritabanında hem serviste (D9 filtreli indeks kalıbı)
+            builder.Entity<Payment>()
+                .HasIndex(p => p.CargoId)
+                .IsUnique()
+                .HasFilter("[IsDeleted] = 0");
+
             builder.Entity<Employee>()
                 .Property(e => e.Rating)
                 .HasPrecision(3, 2);          // 4,85

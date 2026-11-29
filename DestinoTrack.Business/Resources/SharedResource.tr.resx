@@ -1182,6 +1182,8 @@
   <data name="Attempt" xml:space="preserve"><value>Deneme</value></data>
   <data name="RecipientName" xml:space="preserve"><value>Teslim Alan</value></data>
   <data name="DeliveredAt" xml:space="preserve"><value>Teslim Zamanı</value></data>
+  <data name="CollectedAt" xml:space="preserve"><value>Tahsilat Zamanı</value></data>
+  <data name="CollectedBy" xml:space="preserve"><value>Tahsil Eden</value></data>
   <data name="FailedAttempts" xml:space="preserve"><value>{0} başarısız teslim denemesi</value></data>
   <data name="DelayReason_Traffic" xml:space="preserve"><value>Trafik</value></data>
   <data name="DelayReason_Weather" xml:space="preserve"><value>Hava koşulları</value></data>

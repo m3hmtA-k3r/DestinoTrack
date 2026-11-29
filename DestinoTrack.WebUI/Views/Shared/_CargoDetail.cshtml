@@ -170,6 +170,22 @@
                 <span class="text-on-surface">@L["PaymentType_" + Model.PaymentType]</span>
             </div>
             <span class="@(Model.IsPaid ? "chip-active" : "chip-neutral")">@(Model.IsPaid? L["Paid"] : L["Unpaid"])</span>
+
+            @* TAHSİLAT KAYDI (C5 · TALP-120): `IsPaid` "ödendi mi"yi söyler, bu satırlar
+               "kim tahsil etti, ne zaman"ı. Kayıt yoksa HİÇ BASILMIYOR — 29.11'den önce
+               ödenmiş kargolarda tahsilat kaydı yok ve uydurulmuyor.
+               Ödeme yöntemi gösterilmiyor çünkü form sormuyor (null) *@
+            @if (Model.CollectedAt.HasValue)
+            {
+                <div class="flex justify-between font-body-sm text-body-sm pt-3 border-t border-outline-variant">
+                    <span class="text-on-surface-variant">@L["CollectedAt"]</span>
+                    <span class="text-on-surface">@Model.CollectedAt.Value.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</span>
+                </div>
+                <div class="flex justify-between font-body-sm text-body-sm">
+                    <span class="text-on-surface-variant">@L["CollectedBy"]</span>
+                    <span class="text-on-surface">@(Model.CollectedByCourierName ?? Model.CollectedByBranchName)</span>
+                </div>
+            }
         </div>
 
         <!-- dağıtım ve teslimat -->

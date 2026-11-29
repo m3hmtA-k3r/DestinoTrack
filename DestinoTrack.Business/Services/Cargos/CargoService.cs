@@ -6,6 +6,7 @@ using DestinoTrack.DataAccess.Repositories.CargoMovements;
 using DestinoTrack.DataAccess.Repositories.Cargos;
 using DestinoTrack.DataAccess.Repositories.Customers;
 using DestinoTrack.DataAccess.Repositories.Deliveries;
+using DestinoTrack.DataAccess.Repositories.Payments;
 using DestinoTrack.DataAccess.Repositories.DeliveryExceptions;
 using DestinoTrack.DataAccess.Repositories.Employees;
 using DestinoTrack.DTO.DTOs.CargoDtos;
@@ -30,6 +31,7 @@ namespace DestinoTrack.Business.Services.Cargos
                           IEmployeeRepository _employeeRepository,
                           IDeliveryRepository _deliveryRepository,
                           IDeliveryExceptionRepository _deliveryExceptionRepository,
+                          IPaymentsRepository _paymentsRepository,
                           ICargoPricingService _cargoPricingService,
                           ITrackCodeGenerator _trackCodeGenerator,
                           ICurrentUserAccessor _currentUser,
@@ -137,6 +139,25 @@ namespace DestinoTrack.Business.Services.Cargos
                 CustomerId = createCargoDto.CustomerId
             };
 
+            // TAHSİLAT · 1. an: gönderici ödemeli gönderinin parası GİŞEDE alınır.
+            // Kayıt kargonun navigasyonuna takılıyor, böylece ikisi TEK `SaveChanges`
+            // ile yazılıyor (K5): ayrı çağrı olsaydı araya giren hata "ödendi işaretli
+            // ama tahsilat kaydı olmayan" kargo bırakabilirdi.
+            // Ödeme yöntemi SORULMUYOR, bu yüzden null — "Nakit" yazmak uydurma olurdu (K1)
+            if (createCargoDto.PaymentType == PaymentType.SenderPays)
+            {
+                cargo.Payments = new List<Payment>
+                {
+                    new Payment
+                    {
+                        Amount = quote.Price,
+                        CurrencyCode = quote.CurrencyCode,
+                        PaymentDate = DateTime.UtcNow,
+                        CollectedByBranchId = createCargoDto.OriginBranchId
+                    }
+                };
+            }
+
             await _cargoRepository.CreateAsync(cargo);
 
             // ilk hareket — önceki durum yok, kargo çıkış şubesinde doğuyor
@@ -223,6 +244,10 @@ namespace DestinoTrack.Business.Services.Cargos
                 throw new ValidationException(_localizer[exists ? "UnauthorizedRecord" : "CargoNotFound"].Value);
             }
 
+            // Kargo başına TEK tahsilat (filtreli tekil indeks · K4), o yüzden `FirstOrDefault`
+            // yeterli. Bir kez okunuyor: üç alan aynı satırdan besleniyor
+            var tahsilat = cargo.Payments?.FirstOrDefault();
+
             return new CargoDetailDto
             {
                 Id = cargo.Id,
@@ -256,6 +281,15 @@ namespace DestinoTrack.Business.Services.Cargos
                 RecipientName = cargo.Delivery?.RecipientName,
                 DeliveredAt = cargo.Delivery?.DeliveredAt,
                 FailedAttemptCount = cargo.DeliveryExceptions?.Count ?? 0,
+
+                // Tahsilat kaydı — kargo başına tek satır. Kayıt yoksa üçü de null:
+                // 29.11'den önce ödenmiş kargolarda tahsilat kaydı YOK ve uydurulmuyor.
+                // `CollectedByCourier` ve `CollectedByBranch`ten yalnız biri dolu
+                CollectedAt = tahsilat?.PaymentDate,
+                CollectedByCourierName = tahsilat?.CollectedByCourier is { } tahsilEden
+                                            ? $"{tahsilEden.FirstName} {tahsilEden.LastName}"
+                                            : null,
+                CollectedByBranchName = tahsilat?.CollectedByBranch?.Name,
 
                 // çizelge eskiden yeniye — ilk satır "Oluşturuldu", son satır güncel durum
                 Movements = (cargo.Movements ?? new List<CargoMovement>())
@@ -542,10 +576,23 @@ namespace DestinoTrack.Business.Services.Cargos
                 DeliveredByEmployeeId = courierEmployeeId,
                 DeliveredAt = DateTime.UtcNow
             });
-            if (cargo.PaymentType == PaymentType.ReceiverPays && !cargo.IsPaid)
+            // TAHSİLAT · 2. an: alıcı ödemeli gönderinin parası KAPIDA, kurye tarafından alınır.
+            // Kapı (K4 · idempotency): aynı kargoya ikinci tahsilat yazılmaz. Servis önce
+            // soruyor, veritabanındaki filtreli tekil indeks arkada son kapı olarak duruyor —
+            // istek yenilenirse ya da kurye iki kez gönderirse çift kayıt oluşmuyor.
+            // Tahsilat kaydı ve `IsPaid` TEK `SaveChanges` ile yazılıyor (K5).
+            // Ödeme yöntemi burada da sorulmuyor → null (K1: uydurma veri yazılmıyor)
+            if (cargo.PaymentType == PaymentType.ReceiverPays
+                && !await _paymentsRepository.ExistsForCargoAsync(cargo.Id))
             {
-                cargo.IsPaid = true;
-                await _cargoRepository.UpdateAsync(cargo);
+                await _paymentsRepository.CreateWithCargoFlagAsync(new Payment
+                {
+                    CargoId = cargo.Id,
+                    Amount = cargo.Price,
+                    CurrencyCode = cargo.CurrencyCode,
+                    PaymentDate = DateTime.UtcNow,
+                    CollectedByCourierId = courierEmployeeId
+                }, cargo);
             }
         }
 

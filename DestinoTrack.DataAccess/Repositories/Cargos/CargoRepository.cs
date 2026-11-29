@@ -453,6 +453,12 @@ namespace DestinoTrack.DataAccess.Repositories.Cargos
                 .Include(c => c.Customer)
                 .Include(c => c.Delivery)
                     .ThenInclude(d => d.DeliveredByEmployee)
+                // Tahsilat kaydı: kargo başına tek satır (filtreli tekil indeks).
+                // Tahsil edenin adı gerekiyor — kurye ya da şube, hangisiyse
+                .Include(c => c.Payments)
+                    .ThenInclude(p => p.CollectedByCourier)
+                .Include(c => c.Payments)
+                    .ThenInclude(p => p.CollectedByBranch)
                 .Include(c => c.DeliveryExceptions)
                 .Include(c => c.Movements)
                     .ThenInclude(m => m.Branch)

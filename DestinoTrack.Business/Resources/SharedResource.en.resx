@@ -1182,6 +1182,8 @@
   <data name="Attempt" xml:space="preserve"><value>Attempt</value></data>
   <data name="RecipientName" xml:space="preserve"><value>Received by</value></data>
   <data name="DeliveredAt" xml:space="preserve"><value>Delivered at</value></data>
+  <data name="CollectedAt" xml:space="preserve"><value>Collected at</value></data>
+  <data name="CollectedBy" xml:space="preserve"><value>Collected by</value></data>
   <data name="FailedAttempts" xml:space="preserve"><value>{0} failed delivery attempts</value></data>
   <data name="DelayReason_Traffic" xml:space="preserve"><value>Traffic</value></data>
   <data name="DelayReason_Weather" xml:space="preserve"><value>Weather</value></data>
